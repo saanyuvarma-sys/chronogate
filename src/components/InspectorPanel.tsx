@@ -9,12 +9,12 @@ import {
   FileCode2,
   Gauge,
   HelpCircle,
-  Lightbulb,
   Play,
   ShieldCheck,
 } from 'lucide-react';
 import { CHALLENGES, generateSdcScript } from '../engine/timingEngine';
 import { ScenarioId, StudioMode, TimingAnalysis, TimingParams } from '../types/timing';
+import { AnimeMascot } from './AnimeMascot';
 
 interface InspectorPanelProps {
   params: TimingParams;
@@ -218,14 +218,16 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             </div>
 
             {mode === 'student' && (
-              <div className="obsidian-subpanel rounded p-2.5 flex items-start gap-2 border-l-4 border-l-orange-600">
-                <Lightbulb className="h-4 w-4 text-orange-600 shrink-0 mt-0.5" />
-                <p className="text-[11px] text-zinc-700 leading-relaxed">
-                  Use <strong className="text-zinc-900">CAMERA ON</strong> or{' '}
-                  <strong className="text-zinc-900">UPLOAD CIRCUIT</strong> in the Optical Probe to
-                  extract live signals from any circuit photo, or switch to{' '}
-                  <strong className="text-orange-700">SIGNOFF RTL</strong> for `.sdc` export.
-                </p>
+              <div className="obsidian-subpanel rounded-xl p-2.5">
+                <AnimeMascot
+                  mood={analysis.timingMet ? 'happy' : 'alert'}
+                  size="sm"
+                  caption={
+                    analysis.timingMet
+                      ? 'Yay! Timing is clean! Switch to Signoff for OCV, Jitter & .SDC export ✨'
+                      : 'Uh-oh! Check Setup/Hold above and adjust the peach faders on the left!'
+                  }
+                />
               </div>
             )}
           </div>

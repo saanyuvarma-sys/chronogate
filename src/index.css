@@ -5,9 +5,9 @@
 @layer base {
   html,
   body {
-    background-color: #d4d1c9;
-    color: #18181b;
-    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: linear-gradient(135deg, #fff1eb 0%, #fde2e4 48%, #e5dcf7 100%);
+    color: #2d2235;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   }
 
   .tabular-nums {
@@ -15,130 +15,130 @@
   }
 }
 
-/* Warm Brushed Aluminum Desk Surface */
+/* Dreamy Pastel Peach & Lavender Anime Studio Canvas */
 .silicon-wafer-bg {
-  background-color: #cfccc4;
-  background-image: linear-gradient(180deg, #d8d5cd 0%, #c6c3ba 100%);
+  background-color: #fde8e1;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 15% 10%, rgba(255, 200, 178, 0.65) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 55% at 88% 15%, rgba(212, 196, 248, 0.65) 0%, transparent 60%),
+    radial-gradient(rgba(167, 139, 250, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
 }
 
-/* Physical Braun / Teenage Engineering Anodized Aluminum Module */
+/* Milky Frosted Peach-Glass Card */
 .obsidian-glass {
-  background: linear-gradient(180deg, #f3f2ee 0%, #e7e5df 100%);
-  border: 1px solid #b5b1a8;
+  background: rgba(255, 252, 250, 0.78);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
-    inset 0 -1px 0 0 rgba(0, 0, 0, 0.08),
-    0 6px 18px -6px rgba(24, 24, 27, 0.18);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+    0 14px 36px -14px rgba(156, 120, 178, 0.22);
 }
 
-/* Machined Recessed Faceplate Well */
+/* Soft Peach-Lavender Subpanel */
 .obsidian-subpanel {
-  background: #e2dfd8;
-  border: 1px solid #c2beb4;
+  background: rgba(255, 243, 238, 0.78);
+  border: 1px solid rgba(244, 196, 184, 0.65);
   box-shadow:
-    inset 0 1px 3px rgba(0, 0, 0, 0.1),
-    0 1px 0 rgba(255, 255, 255, 0.75);
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    0 4px 12px -6px rgba(167, 139, 250, 0.14);
 }
 
-/* Deep Recessed Matte OLED / CRT Screen */
+/* Deep Plum-Velvet OLED Screen for Crisp Scope & Telemetry Contrast */
 .oled-well {
-  background: #070a09;
-  border: 1px solid #27272a;
+  background: #1b1326;
+  border: 1px solid #3c2b52;
   box-shadow:
-    inset 0 2px 8px rgba(0, 0, 0, 0.92),
-    0 1px 0 rgba(255, 255, 255, 0.7);
+    inset 0 2px 10px rgba(8, 4, 16, 0.75),
+    0 2px 6px rgba(167, 139, 250, 0.14);
 }
 
-/* Physical Tactile Keycap */
+/* Cute Glossy Pastel Pill Keycap */
 .hw-key {
-  background: linear-gradient(180deg, #faf9f6 0%, #eae8e1 100%);
-  border: 1px solid #b8b4aa;
+  background: linear-gradient(180deg, #ffffff 0%, #fff2ed 100%);
+  border: 1px solid #f2c6b8;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 2px 0 #aba79d;
-  transition: all 0.08s ease;
+    0 2px 6px rgba(217, 146, 130, 0.16);
+  transition: all 0.14s ease;
 }
 
 .hw-key:hover {
-  background: linear-gradient(180deg, #ffffff 0%, #f0eee8 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #ffe6de 100%);
+  border-color: #fda4af;
+  transform: translateY(-1px);
 }
 
 .hw-key:active {
-  transform: translateY(1px);
-  box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, 0.15),
-    0 1px 0 #aba79d;
+  transform: translateY(0px);
 }
 
 .hw-key-active {
-  background: linear-gradient(180deg, #27272a 0%, #18181b 100%);
-  border: 1px solid #18181b;
+  background: linear-gradient(135deg, #fb7185 0%, #f97316 100%);
+  border: 1px solid #f43f5e;
+  color: #ffffff !important;
   box-shadow:
-    inset 0 2px 4px rgba(0, 0, 0, 0.65),
-    0 1px 0 rgba(255, 255, 255, 0.6);
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 6px 14px -4px rgba(244, 63, 94, 0.45);
 }
 
-/* Physical Milled Fader Track & Cap */
+/* Pastel Peach & Lavender Tactile Slider */
 input[type='range'].chrono-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
   height: 6px;
-  border-radius: 2px;
+  border-radius: 9999px;
   background: linear-gradient(
     90deg,
-    var(--slider-accent, #0f766e) 0%,
-    var(--slider-accent, #0f766e) var(--slider-pct, 50%),
-    #c6c2b8 var(--slider-pct, 50%),
-    #c6c2b8 100%
+    var(--slider-accent, #fb7185) 0%,
+    var(--slider-accent, #fb7185) var(--slider-pct, 50%),
+    #f3d8d0 var(--slider-pct, 50%),
+    #f3d8d0 100%
   );
-  border: 1px solid #a8a49a;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
   outline: none;
-  cursor: ew-resize;
+  cursor: pointer;
 }
 
 input[type='range'].chrono-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 13px;
-  height: 22px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #3f3f46 0%, #18181b 48%, #27272a 52%, #18181b 100%);
-  border: 1px solid #09090b;
-  box-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  transition: transform 0.1s ease;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid var(--slider-accent, #fb7185);
+  box-shadow: 0 2px 8px rgba(244, 63, 94, 0.35);
+  transition: transform 0.14s ease;
 }
 
 input[type='range'].chrono-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.06);
+  transform: scale(1.16);
 }
 
 input[type='range'].chrono-slider::-moz-range-thumb {
-  width: 13px;
-  height: 22px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #3f3f46 0%, #18181b 48%, #27272a 52%, #18181b 100%);
-  border: 1px solid #09090b;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid var(--slider-accent, #fb7185);
+  box-shadow: 0 2px 8px rgba(244, 63, 94, 0.35);
 }
 
-/* Subtle Hardware Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #dedbd3;
+  background: #fde8e1;
 }
 ::-webkit-scrollbar-thumb {
-  background: #b5b1a7;
-  border-radius: 2px;
+  background: #e5b8b0;
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #969288;
+  background: #d99b90;
 }
 
 @keyframes pulse-wire {

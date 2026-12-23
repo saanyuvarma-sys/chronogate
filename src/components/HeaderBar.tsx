@@ -38,7 +38,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
   onGoHome,
 }) => {
   return (
-    <header className="obsidian-glass relative z-20 rounded-md px-4 py-3 mb-3.5">
+    <header className="obsidian-glass relative z-20 rounded-2xl px-4 py-3 mb-3.5">
       <ScrewHead className="absolute top-1.5 left-1.5" />
       <ScrewHead className="absolute top-1.5 right-1.5" />
       <ScrewHead className="absolute bottom-1.5 left-1.5" />

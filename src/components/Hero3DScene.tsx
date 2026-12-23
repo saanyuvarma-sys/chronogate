@@ -6,91 +6,35 @@ interface Hero3DSceneProps {
   onToggleFault?: () => void;
 }
 
-function createPcbTexture(): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 512;
-  const ctx = canvas.getContext('2d')!;
-
-  // Rich FR-4 emerald solder-mask base
-  ctx.fillStyle = '#0e2d1f';
-  ctx.fillRect(0, 0, 1024, 512);
-
-  // Subtle fiberglass weave & copper ground pour zones
-  ctx.fillStyle = 'rgba(22, 68, 46, 0.55)';
-  ctx.fillRect(48, 36, 928, 440);
-
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
-  ctx.lineWidth = 1;
-  for (let x = 0; x < 1024; x += 16) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, 512);
-    ctx.stroke();
-  }
-  for (let y = 0; y < 512; y += 16) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(1024, y);
-    ctx.stroke();
-  }
-
-  // Gold PCB border trace & crisp high-contrast silkscreen labels
-  ctx.strokeStyle = '#fbbf24';
-  ctx.lineWidth = 3.5;
-  ctx.strokeRect(24, 24, 976, 464);
-
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '700 20px "Plus Jakarta Sans", Inter, sans-serif';
-  ctx.fillText('CHRONOGATE CG-4000  •  SILICON TIMING BENCH', 48, 62);
-
-  ctx.font = '700 16px "JetBrains Mono", monospace';
-  ctx.fillStyle = '#5eead4';
-  ctx.fillText('U1: LAUNCH_FF', 168, 378);
-  ctx.fillStyle = '#86efac';
-  ctx.fillText('U2: COMB_LUT', 454, 386);
-  ctx.fillStyle = '#fdba74';
-  ctx.fillText('U3: CAPTURE_FF', 750, 378);
-  ctx.fillStyle = '#fde68a';
-  ctx.fillText('Y1: 100MHz', 62, 442);
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.anisotropy = 8;
-  return tex;
-}
-
-function createChipTopTexture(label: string, sub: string, accent: string): THREE.CanvasTexture {
+function createPastelChipTexture(label: string, sub: string, accent: string): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 512;
   const ctx = canvas.getContext('2d')!;
 
-  ctx.fillStyle = '#181a1f';
+  const grad = ctx.createLinearGradient(0, 0, 512, 512);
+  grad.addColorStop(0, '#fff7f5');
+  grad.addColorStop(1, '#f3e8ff');
+  ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 512, 512);
 
-  // Crisp metallic accent border
   ctx.strokeStyle = accent;
-  ctx.lineWidth = 10;
-  ctx.strokeRect(22, 22, 468, 468);
+  ctx.lineWidth = 12;
+  ctx.strokeRect(24, 24, 464, 464);
 
-  // Pin-1 dimple
   ctx.beginPath();
-  ctx.arc(68, 68, 18, 0, Math.PI * 2);
-  ctx.fillStyle = '#09090b';
+  ctx.arc(68, 68, 16, 0, Math.PI * 2);
+  ctx.fillStyle = accent;
   ctx.fill();
-  ctx.strokeStyle = accent;
-  ctx.lineWidth = 4;
-  ctx.stroke();
 
-  // High-contrast crisp laser markings
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '800 52px "Plus Jakarta Sans", Inter, sans-serif';
+  ctx.fillStyle = '#312342';
+  ctx.font = '800 50px "Plus Jakarta Sans", Inter, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(label, 256, 236);
+  ctx.fillText(label, 256, 232);
 
   ctx.fillStyle = accent;
-  ctx.font = '700 40px "JetBrains Mono", monospace';
-  ctx.fillText(sub, 256, 312);
+  ctx.font = '700 38px "JetBrains Mono", monospace';
+  ctx.fillText(sub, 256, 306);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.anisotropy = 8;
@@ -113,72 +57,98 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
     if (!container) return;
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x0b1611, 0.032);
 
     const width = container.clientWidth || 640;
     const height = container.clientHeight || 400;
 
     const camera = new THREE.PerspectiveCamera(width < 500 ? 48 : 38, width / height, 0.1, 100);
-    camera.position.set(0, width < 500 ? 6.2 : 5.4, width < 500 ? 11.2 : 8.8);
+    camera.position.set(0, width < 500 ? 5.8 : 4.8, width < 500 ? 10.8 : 8.4);
     camera.lookAt(0, 0.15, 0);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance',
+    });
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.1;
     container.appendChild(renderer.domElement);
 
-    // Studio Three-Point Lighting
-    const hemi = new THREE.HemisphereLight(0xe2f8ee, 0x09120e, 0.85);
+    // Dreamy Pastel Studio Lighting
+    const hemi = new THREE.HemisphereLight(0xfff5f0, 0xd8b4fe, 1.3);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xfffcf2, 2.2);
-    keyLight.position.set(5, 11, 6);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.7);
+    keyLight.position.set(5, 10, 6);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const rimTeal = new THREE.PointLight(0x2dd4bf, 2.6, 16);
-    rimTeal.position.set(-4.5, 3.2, -3.5);
-    scene.add(rimTeal);
+    const peachLight = new THREE.PointLight(0xffb5a7, 2.2, 16);
+    peachLight.position.set(-4, 3, 4);
+    scene.add(peachLight);
 
-    const rimWarm = new THREE.PointLight(0xf97316, 2.4, 16);
-    rimWarm.position.set(4.5, 3.2, 3.5);
-    scene.add(rimWarm);
+    const lavenderLight = new THREE.PointLight(0xc4b5fd, 2.2, 16);
+    lavenderLight.position.set(4, 3, -3);
+    scene.add(lavenderLight);
 
     const boardGroup = new THREE.Group();
     scene.add(boardGroup);
 
-    // 1. Realistic FR-4 PCB with Procedural Solder-Mask + Silkscreen Texture
-    const pcbTex = createPcbTexture();
-    const pcbGeo = new THREE.BoxGeometry(10.8, 0.24, 5.4);
-    const pcbMat = new THREE.MeshPhysicalMaterial({
-      map: pcbTex,
-      roughness: 0.42,
-      metalness: 0.12,
-      clearcoat: 0.45,
-      clearcoatRoughness: 0.28,
+    // 1. Dreamy Frosted Peach-Glass Base Platform
+    const baseGeo = new THREE.BoxGeometry(10.2, 0.28, 5.0);
+    const baseMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffe4dc,
+      roughness: 0.25,
+      metalness: 0.05,
+      clearcoat: 0.8,
+      clearcoatRoughness: 0.15,
     });
-    const pcb = new THREE.Mesh(pcbGeo, pcbMat);
-    pcb.receiveShadow = true;
-    boardGroup.add(pcb);
+    const baseMesh = new THREE.Mesh(baseGeo, baseMat);
+    baseMesh.receiveShadow = true;
+    boardGroup.add(baseMesh);
 
-    const goldMat = new THREE.MeshStandardMaterial({
-      color: 0xfbbf24,
+    // Pastel Lavender Trim Ring
+    const trimMat = new THREE.MeshStandardMaterial({
+      color: 0xc4b5fd,
+      roughness: 0.3,
+      metalness: 0.25,
+    });
+    const trimGeo = new THREE.EdgesGeometry(baseGeo);
+    boardGroup.add(new THREE.LineSegments(trimGeo, new THREE.LineBasicMaterial({ color: 0xa78bfa })));
+
+    // 2. Curved Glossy 3D Signal Cable (inspired by the user's reference image!)
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-4.2, 0.25, 1.4),
+      new THREE.Vector3(-2.4, 0.9, -1.3),
+      new THREE.Vector3(0.0, 0.45, 1.5),
+      new THREE.Vector3(2.4, 1.0, -1.2),
+      new THREE.Vector3(4.2, 0.25, 1.2),
+    ]);
+    const cableGeo = new THREE.TubeGeometry(curve, 64, 0.09, 16, false);
+    const cableMat = new THREE.MeshPhysicalMaterial({
+      color: 0xc084fc,
+      emissive: 0xa855f7,
+      emissiveIntensity: 0.25,
       roughness: 0.2,
-      metalness: 0.92,
+      clearcoat: 0.9,
     });
-    const leadMat = new THREE.MeshStandardMaterial({
-      color: 0xe4e4e7,
-      roughness: 0.22,
-      metalness: 0.9,
+    const cable = new THREE.Mesh(cableGeo, cableMat);
+    cable.castShadow = true;
+    boardGroup.add(cable);
+
+    // 3. Three Glossy Pastel 3D Silicon Chips
+    const goldPinMat = new THREE.MeshStandardMaterial({
+      color: 0xfdba74,
+      roughness: 0.25,
+      metalness: 0.75,
     });
 
-    function createChip3D(
+    function createPastelChip(
       x: number,
       z: number,
       w: number,
@@ -186,24 +156,22 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
       h: number,
       label: string,
       sub: string,
-      accentHexStr: string,
+      accentStr: string,
       accentHex: number
     ) {
       const chip = new THREE.Group();
-      chip.position.set(x, 0.12, z);
+      chip.position.set(x, 0.14, z);
 
-      const topTex = createChipTopTexture(label, sub, accentHexStr);
+      const topTex = createPastelChipTexture(label, sub, accentStr);
       const sideMat = new THREE.MeshPhysicalMaterial({
-        color: 0x1a1c21,
-        roughness: 0.35,
-        metalness: 0.15,
-        clearcoat: 0.3,
+        color: 0xfce7f3,
+        roughness: 0.25,
+        clearcoat: 0.6,
       });
       const topMat = new THREE.MeshPhysicalMaterial({
         map: topTex,
-        roughness: 0.32,
-        metalness: 0.2,
-        clearcoat: 0.4,
+        roughness: 0.22,
+        clearcoat: 0.7,
       });
 
       const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [
@@ -214,99 +182,65 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
         sideMat,
         sideMat,
       ]);
-      body.position.y = h / 2 + 0.04;
+      body.position.y = h / 2 + 0.05;
       body.castShadow = true;
-      body.receiveShadow = true;
       chip.add(body);
 
-      // Subtle glowing status underglow ring
-      const glowMat = new THREE.MeshStandardMaterial({
+      const haloMat = new THREE.MeshStandardMaterial({
         color: accentHex,
         emissive: accentHex,
-        emissiveIntensity: 0.8,
-        roughness: 0.2,
+        emissiveIntensity: 0.55,
       });
-      const glowRing = new THREE.Mesh(new THREE.BoxGeometry(w + 0.06, 0.04, d + 0.06), glowMat);
-      glowRing.position.y = 0.03;
-      chip.add(glowRing);
+      const halo = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, 0.05, d + 0.08), haloMat);
+      halo.position.y = 0.03;
+      chip.add(halo);
 
-      // Gull-wing metallic pins
-      for (let i = -3; i <= 3; i++) {
-        const pz = (i / 3.5) * (d * 0.44);
-        const pinL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.06, 0.09), leadMat);
-        pinL.position.set(-w / 2 - 0.1, 0.06, pz);
+      for (let i = -2; i <= 2; i++) {
+        const pz = (i / 2.5) * (d * 0.42);
+        const pinL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.07, 0.1), goldPinMat);
+        pinL.position.set(-w / 2 - 0.1, 0.07, pz);
         chip.add(pinL);
 
-        const pinR = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.06, 0.09), leadMat);
-        pinR.position.set(w / 2 + 0.1, 0.06, pz);
+        const pinR = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.07, 0.1), goldPinMat);
+        pinR.position.set(w / 2 + 0.1, 0.07, pz);
         chip.add(pinR);
       }
 
-      for (let i = -3; i <= 3; i++) {
-        const px = (i / 3.5) * (w * 0.44);
-        const pinF = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.06, 0.24), leadMat);
-        pinF.position.set(px, 0.06, d / 2 + 0.1);
-        chip.add(pinF);
-
-        const pinB = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.06, 0.24), leadMat);
-        pinB.position.set(px, 0.06, -d / 2 - 0.1);
-        chip.add(pinB);
-      }
-
       boardGroup.add(chip);
-      return { chip, glowMat };
+      return { chip, haloMat };
     }
 
-    const u1 = createChip3D(-3.2, 0, 1.55, 1.55, 0.34, 'U1:DFF_L', 'LAUNCH', '#2dd4bf', 0x2dd4bf);
-    const u2 = createChip3D(0, 0, 2.05, 1.75, 0.4, 'U2:LUT', '4.2 ns', '#4ade80', 0x4ade80);
-    const u3 = createChip3D(3.2, 0, 1.55, 1.55, 0.34, 'U3:DFF_C', 'CAPTURE', '#fb923c', 0xf97316);
+    const u1 = createPastelChip(-3.1, 0, 1.5, 1.5, 0.36, 'LAUNCH', 'CLK_L', '#8b5cf6', 0xa78bfa);
+    const u2 = createPastelChip(0, 0, 1.95, 1.7, 0.42, 'LOGIC', '4.2 ns', '#10b981', 0x34d399);
+    const u3 = createPastelChip(3.1, 0, 1.5, 1.5, 0.36, 'CAPTURE', 'CLK_C', '#f97316', 0xfb923c);
 
-    // Corner Gold Standoffs
+    // Floating Pastel Orbs & Corner Standoffs
     [
-      [-4.95, -2.25],
-      [4.95, -2.25],
-      [-4.95, 2.25],
-      [4.95, 2.25],
+      [-4.6, -2.0],
+      [4.6, -2.0],
+      [-4.6, 2.0],
+      [4.6, 2.0],
     ].forEach(([sx, sz]) => {
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.36, 24), goldMat);
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.36, 24), trimMat);
       post.position.set(sx, 0.18, sz);
-      post.castShadow = true;
       boardGroup.add(post);
     });
 
-    // Metallic Crystal Oscillator Can
-    const osc = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.46, 28), leadMat);
-    osc.position.set(-3.2, 0.35, 1.55);
-    osc.castShadow = true;
-    boardGroup.add(osc);
-
-    // Raised Copper Traces
-    const trace1 = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.035, 0.14), goldMat);
-    trace1.position.set(-1.6, 0.14, 0);
-    boardGroup.add(trace1);
-
-    const trace2 = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.035, 0.14), goldMat);
-    trace2.position.set(1.6, 0.14, 0);
-    boardGroup.add(trace2);
-
-    // Smooth Glowing Data Packet Spheres
+    // Racing 3D Data Packet Spheres along the curved cable!
     const packetMat = new THREE.MeshStandardMaterial({
-      color: 0x4ade80,
-      emissive: 0x4ade80,
-      emissiveIntensity: 1.8,
-      roughness: 0.1,
+      color: 0x34d399,
+      emissive: 0x34d399,
+      emissiveIntensity: 1.4,
     });
     const packets: THREE.Mesh[] = [];
     for (let i = 0; i < 3; i++) {
-      const pkt = new THREE.Mesh(new THREE.SphereGeometry(0.13, 24, 24), packetMat);
-      pkt.position.set(-3.2, 0.34, 0);
+      const pkt = new THREE.Mesh(new THREE.SphereGeometry(0.16, 24, 24), packetMat);
       boardGroup.add(pkt);
       packets.push(pkt);
     }
 
-    // Silky-smooth damped mouse parallax + drag orbit
     let targetRotX = 0.08;
-    let targetRotY = -0.12;
+    let targetRotY = -0.1;
     let isDragging = false;
     let prevX = 0;
     let prevY = 0;
@@ -347,7 +281,7 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
       const w = container.clientWidth;
       const h = container.clientHeight;
       camera.fov = w < 500 ? 48 : 38;
-      camera.position.set(0, w < 500 ? 6.2 : 5.4, w < 500 ? 11.2 : 8.8);
+      camera.position.set(0, w < 500 ? 5.8 : 4.8, w < 500 ? 10.8 : 8.4);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -362,25 +296,27 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
       const t = clock.getElapsedTime();
       const isFault = faultRef.current;
 
-      // Ultra-smooth critically damped interpolation
       boardGroup.rotation.x += (targetRotX - boardGroup.rotation.x) * 0.055;
       boardGroup.rotation.y += (targetRotY - boardGroup.rotation.y) * 0.055;
-      boardGroup.position.y = Math.sin(t * 1.1) * 0.05;
+      boardGroup.position.y = Math.sin(t * 1.2) * 0.06;
 
-      const pktColor = isFault ? 0xf43f5e : 0x4ade80;
+      const pktColor = isFault ? 0xf43f5e : 0x34d399;
       packetMat.color.setHex(pktColor);
       packetMat.emissive.setHex(pktColor);
-      u2.glowMat.color.setHex(isFault ? 0xf43f5e : 0x4ade80);
-      u2.glowMat.emissive.setHex(isFault ? 0xf43f5e : 0x4ade80);
-      u3.glowMat.color.setHex(isFault ? 0xf43f5e : 0xf97316);
-      u3.glowMat.emissive.setHex(isFault ? 0xf43f5e : 0xf97316);
-      u1.glowMat.emissiveIntensity = 0.65 + Math.sin(t * 3.5) * 0.2;
+      cableMat.color.setHex(isFault ? 0xfb7185 : 0xc084fc);
+      u2.haloMat.color.setHex(isFault ? 0xf43f5e : 0x34d399);
+      u2.haloMat.emissive.setHex(isFault ? 0xf43f5e : 0x34d399);
+      u3.haloMat.color.setHex(isFault ? 0xf43f5e : 0xfb923c);
+      u3.haloMat.emissive.setHex(isFault ? 0xf43f5e : 0xfb923c);
+      u1.haloMat.emissiveIntensity = 0.5 + Math.sin(t * 3.5) * 0.18;
 
       packets.forEach((pkt, idx) => {
-        const phase = (t * (isFault ? 0.85 : 0.45) + idx * 0.333) % 1;
-        pkt.position.x = -3.2 + phase * 6.4;
-        pkt.position.y = 0.3 + Math.sin(phase * Math.PI) * 0.12;
-        pkt.position.z = isFault && phase > 0.68 ? Math.sin(t * 28) * 0.14 : 0;
+        const phase = (t * (isFault ? 0.75 : 0.38) + idx * 0.333) % 1;
+        const pt = curve.getPointAt(phase);
+        pkt.position.copy(pt);
+        if (isFault && phase > 0.65) {
+          pkt.position.y += Math.sin(t * 30) * 0.12;
+        }
       });
 
       renderer.render(scene, camera);
@@ -393,19 +329,24 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
       dom.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('resize', handleResize);
-      pcbTex.dispose();
       renderer.dispose();
       if (dom.parentNode === container) container.removeChild(dom);
     };
   }, []);
 
   return (
-    <div className="relative w-full h-[270px] sm:h-[360px] lg:h-[430px] rounded-md overflow-hidden border border-[#2d4a3b] bg-[#0b1611] shadow-[inset_0_4px_20px_rgba(0,0,0,0.75)]">
+    <div
+      className="relative w-full h-[270px] sm:h-[360px] lg:h-[420px] rounded-2xl overflow-hidden border border-white/80 shadow-inner"
+      style={{
+        background:
+          'linear-gradient(135deg, #e7ddf7 0%, #fde2dc 55%, #ffd5c8 100%)',
+      }}
+    >
       <div ref={containerRef} className="w-full h-full cursor-grab active:cursor-grabbing touch-none" />
 
-      <div className="pointer-events-none absolute top-2.5 left-2.5 right-2.5 flex flex-wrap items-center gap-2">
-        <span className="rounded bg-black/75 border border-emerald-500/35 px-2 py-1 font-mono text-[9px] sm:text-[10px] font-bold text-teal-300 uppercase backdrop-blur">
-          LIVE WEBGL 3D SILICON STAGE • DRAG TO ORBIT
+      <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap items-center gap-2">
+        <span className="rounded-full bg-white/80 border border-rose-200 px-3 py-1 font-mono text-[9.5px] sm:text-[10px] font-bold text-rose-700 uppercase backdrop-blur shadow-sm">
+          ✨ LIVE 3D PASTEL SILICON STAGE • DRAG TO ORBIT
         </span>
       </div>
 
@@ -413,13 +354,13 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
         <button
           type="button"
           onClick={onToggleFault}
-          className={`absolute bottom-3 right-3 rounded px-3 py-1.5 font-mono text-[10.5px] font-bold uppercase shadow-lg transition-all ${
+          className={`absolute bottom-3 right-3 rounded-full px-3.5 py-1.5 font-mono text-[10.5px] font-bold uppercase shadow-md transition-all ${
             faultInjected
-              ? 'bg-rose-600 hover:bg-rose-700 text-white border border-rose-400'
-              : 'bg-zinc-900/90 hover:bg-zinc-800 text-amber-300 border border-amber-400/50'
+              ? 'bg-rose-500 hover:bg-rose-600 text-white border border-rose-300'
+              : 'bg-white/90 hover:bg-white text-rose-600 border border-rose-200'
           }`}
         >
-          {faultInjected ? 'FAULT ACTIVE: CLICK TO FIX' : 'INJECT 3D TIMING FAULT'}
+          {faultInjected ? 'FAULT ACTIVE: CLICK TO FIX ✨' : 'INJECT 3D TIMING FAULT'}
         </button>
       )}
     </div>
