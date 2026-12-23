@@ -129,12 +129,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onEnterStudio }) => {
             />
           </div>
 
-          {/* Soft Warm Peach Readability Scrim on the Left */}
+          {/* Light Left-Only Readability Scrim so 3D Background Remains Crisp & Vivid */}
           <div
             className="pointer-events-none absolute inset-0 z-[1]"
             style={{
               background:
-                'linear-gradient(90deg, rgba(255,244,237,0.92) 0%, rgba(255,233,220,0.78) 46%, rgba(255,220,202,0.12) 100%)',
+                'linear-gradient(90deg, rgba(255,245,238,0.78) 0%, rgba(255,235,224,0.42) 42%, rgba(255,220,202,0.0) 75%)',
             }}
           />
 
@@ -213,77 +213,77 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onEnterStudio }) => {
           </div>
         </section>
 
-        {/* 4 Core Hardware Modules */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        {/* 4 Core Hardware Modules — Uniform UI/UX Card Alignment */}
+        <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
           {modules.map((m) => (
             <div
               key={m.num}
-              className="obsidian-glass rounded-2xl p-4 flex flex-col justify-between gap-3 h-full"
+              className="obsidian-glass rounded-2xl p-6 flex flex-col justify-between gap-4 h-full"
             >
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-rose-400">{m.num} //</span>
+                  <span className="font-mono text-xs font-bold text-orange-500">{m.num} //</span>
                   {m.icon}
                 </div>
-                <h2 className="text-sm font-extrabold text-slate-900">{m.title}</h2>
-                <p className="text-xs text-slate-600 leading-relaxed">{m.desc}</p>
+                <h2 className="text-base font-extrabold text-[#2e1a12]">{m.title}</h2>
+                <p className="text-xs text-[#5c3d2e] leading-relaxed">{m.desc}</p>
               </div>
 
               <button
                 type="button"
                 onClick={m.action}
-                className="hw-key w-full rounded-full py-2 px-3.5 font-mono text-[11px] font-bold text-slate-800 uppercase flex items-center justify-between"
+                className="hw-key w-full rounded-full py-2.5 px-4 font-mono text-[11px] font-bold text-[#3b2318] uppercase flex items-center justify-between"
               >
                 <span>{m.cta}</span>
-                <ArrowRight className="h-3.5 w-3.5 text-rose-500" />
+                <ArrowRight className="h-3.5 w-3.5 text-orange-500" />
               </button>
             </div>
           ))}
         </section>
 
-        {/* Scrollable Beginner vs Professional Comparison */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
-          <div className="obsidian-glass rounded-2xl p-5 space-y-3">
-            <div className="flex items-center justify-between border-b border-rose-200/70 pb-2">
-              <span className="font-mono text-xs font-bold text-rose-600 uppercase tracking-wider">
+        {/* Scrollable Beginner vs Professional Comparison — Aligned 2-Column Grid */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="obsidian-glass rounded-2xl p-6 space-y-3 h-full">
+            <div className="flex items-center justify-between border-b border-orange-200/80 pb-2.5">
+              <span className="font-mono text-xs font-bold text-orange-700 uppercase tracking-wider">
                 BEGINNER MODE // GUIDED &amp; KAWAII COACH
               </span>
-              <GraduationCap className="h-4 w-4 text-rose-500" />
+              <GraduationCap className="h-4 w-4 text-orange-500" />
             </div>
-            <ul className="space-y-2 text-xs text-slate-700">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+            <ul className="space-y-2.5 text-xs text-[#5c3d2e]">
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
                 <span>Friendly Chrono-chan mascot tips &amp; plain-English Setup/Hold explanations.</span>
               </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
                 <span>4-Wave Timing Blitz game with live actionable slider hints and streak scoring.</span>
               </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
                 <span>Optical Camera &amp; Demo PCB Probe to scan real circuits onto the oscilloscope.</span>
               </li>
             </ul>
           </div>
 
-          <div className="obsidian-glass rounded-2xl p-5 space-y-3">
-            <div className="flex items-center justify-between border-b border-violet-200/70 pb-2">
-              <span className="font-mono text-xs font-bold text-violet-700 uppercase tracking-wider">
+          <div className="obsidian-glass rounded-2xl p-6 space-y-3 h-full">
+            <div className="flex items-center justify-between border-b border-rose-200/80 pb-2.5">
+              <span className="font-mono text-xs font-bold text-rose-700 uppercase tracking-wider">
                 PROFESSIONAL MODE // SIGNOFF &amp; SENIOR RTL
               </span>
-              <Cpu className="h-4 w-4 text-violet-600" />
+              <Cpu className="h-4 w-4 text-rose-500" />
             </div>
-            <ul className="space-y-2 text-xs text-slate-700">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="h-4 w-4 text-violet-500 shrink-0 mt-0.5" />
+            <ul className="space-y-2.5 text-xs text-[#5c3d2e]">
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-rose-500 shrink-0 mt-0.5" />
                 <span>OCV late/early derating (0–15%), Clock Jitter bands, and Multi-Cycle Paths (MCP 1–4).</span>
               </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="h-4 w-4 text-violet-500 shrink-0 mt-0.5" />
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-rose-500 shrink-0 mt-0.5" />
                 <span>2-FF &amp; Toggle-Pulse CDC MTBF reliability calculator with tunable flop Tau (20–150 ps).</span>
               </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="h-4 w-4 text-violet-500 shrink-0 mt-0.5" />
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-rose-500 shrink-0 mt-0.5" />
                 <span>One-click Copy &amp; Download of PrimeTime-ready Synopsys <code>.sdc</code> constraint files.</span>
               </li>
             </ul>

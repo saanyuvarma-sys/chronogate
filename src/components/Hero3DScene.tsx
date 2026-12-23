@@ -101,27 +101,26 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
     const boardGroup = new THREE.Group();
     scene.add(boardGroup);
 
-    // 1. Dreamy Frosted Peach-Glass Base Platform
+    // 1. Rich Warm Peach-Apricot Glass Base Platform
     const baseGeo = new THREE.BoxGeometry(10.2, 0.28, 5.0);
     const baseMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffe4dc,
-      roughness: 0.25,
-      metalness: 0.05,
-      clearcoat: 0.8,
-      clearcoatRoughness: 0.15,
+      color: 0xffcbb3,
+      roughness: 0.22,
+      metalness: 0.08,
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.14,
     });
     const baseMesh = new THREE.Mesh(baseGeo, baseMat);
     baseMesh.receiveShadow = true;
     boardGroup.add(baseMesh);
 
-    // Pastel Lavender Trim Ring
     const trimMat = new THREE.MeshStandardMaterial({
-      color: 0xc4b5fd,
-      roughness: 0.3,
-      metalness: 0.25,
+      color: 0xfb923c,
+      roughness: 0.25,
+      metalness: 0.45,
     });
     const trimGeo = new THREE.EdgesGeometry(baseGeo);
-    boardGroup.add(new THREE.LineSegments(trimGeo, new THREE.LineBasicMaterial({ color: 0xa78bfa })));
+    boardGroup.add(new THREE.LineSegments(trimGeo, new THREE.LineBasicMaterial({ color: 0xf97316 })));
 
     // 2. Curved Glossy 3D Peach-Coral Signal Cable
     const curve = new THREE.CatmullRomCurve3([
@@ -300,6 +299,8 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
 
       boardGroup.rotation.x += (targetRotX - boardGroup.rotation.x) * 0.055;
       boardGroup.rotation.y += (targetRotY - boardGroup.rotation.y) * 0.055;
+      const targetX = fullBackground && (container.clientWidth || 640) >= 900 ? 1.8 : 0;
+      boardGroup.position.x += (targetX - boardGroup.position.x) * 0.06;
       boardGroup.position.y = Math.sin(t * 1.2) * 0.06;
 
       const pktColor = isFault ? 0xf43f5e : 0x34d399;
