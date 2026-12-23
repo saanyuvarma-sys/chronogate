@@ -14,6 +14,7 @@ import {
 import { StudioMode } from '../types/timing';
 import { Hero3DScene } from './Hero3DScene';
 import { AnimeMascot } from './AnimeMascot';
+import { AnimatedBackdrop } from './AnimatedBackdrop';
 
 interface LandingPageProps {
   onEnterStudio: (options?: {
@@ -62,8 +63,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onEnterStudio }) => {
   ];
 
   return (
-    <div className="silicon-wafer-bg min-h-screen w-full overflow-x-hidden text-slate-800">
-      <div className="w-full px-3 sm:px-6 py-4 space-y-4">
+    <div className="silicon-wafer-bg relative min-h-screen w-full overflow-x-hidden text-slate-800">
+      <AnimatedBackdrop />
+      <div className="relative z-10 w-full px-3 sm:px-6 py-4 space-y-4">
         {/* Cute Pastel Header */}
         <header className="obsidian-glass rounded-2xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -149,41 +151,41 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onEnterStudio }) => {
                 }
               />
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <div className="grid grid-cols-2 gap-2.5 pt-1">
                 <button
                   type="button"
                   onClick={() => onEnterStudio({ mode: 'student' })}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-rose-400 to-orange-400 hover:from-rose-500 hover:to-orange-500 text-white px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider shadow-md transition-all"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-r from-rose-400 to-orange-400 hover:from-rose-500 hover:to-orange-500 text-white px-3 sm:px-4 py-2.5 font-mono text-[10.5px] sm:text-xs font-bold uppercase tracking-wider shadow-md transition-all"
                 >
-                  <GraduationCap className="h-4 w-4 shrink-0" />
-                  <span>Beginner Studio</span>
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                  <GraduationCap className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+                  <span>Beginner</span>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 hidden sm:inline" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onEnterStudio({ mode: 'senior' })}
-                  className="hw-key inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 font-mono text-xs font-bold text-slate-800 uppercase tracking-wider"
+                  className="hw-key inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full px-3 sm:px-4 py-2.5 font-mono text-[10.5px] sm:text-xs font-bold text-slate-800 uppercase tracking-wider"
                 >
-                  <Cpu className="h-4 w-4 text-violet-500 shrink-0" />
-                  <span>Pro Signoff RTL</span>
+                  <Cpu className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-violet-500 shrink-0" />
+                  <span>Pro Signoff</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onEnterStudio({ startGame: true })}
-                  className="hw-key inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 font-mono text-xs font-bold text-rose-600 uppercase tracking-wider"
+                  className="hw-key inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full px-3 sm:px-4 py-2.5 font-mono text-[10.5px] sm:text-xs font-bold text-rose-600 uppercase tracking-wider"
                 >
-                  <Gamepad2 className="h-4 w-4 shrink-0" />
-                  <span>Play Timing Blitz</span>
+                  <Gamepad2 className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+                  <span>Timing Blitz</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onEnterStudio({ openProbe: true })}
-                  className="hw-key inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 font-mono text-xs font-bold text-emerald-700 uppercase tracking-wider"
+                  className="hw-key inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full px-3 sm:px-4 py-2.5 font-mono text-[10.5px] sm:text-xs font-bold text-emerald-700 uppercase tracking-wider"
                 >
-                  <Camera className="h-4 w-4 shrink-0" />
+                  <Camera className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                   <span>Camera Probe</span>
                 </button>
               </div>

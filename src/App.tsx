@@ -7,6 +7,7 @@ import { SvgOscilloscope } from './components/SvgOscilloscope';
 import { InspectorPanel } from './components/InspectorPanel';
 import { CircuitVision } from './components/CircuitVision';
 import { LandingPage } from './components/LandingPage';
+import { AnimatedBackdrop } from './components/AnimatedBackdrop';
 import { analyzeTiming, SCENARIO_PRESETS } from './engine/timingEngine';
 import { ScenarioId, StudioMode, TimingParams } from './types/timing';
 
@@ -190,8 +191,9 @@ export function App() {
   }
 
   return (
-    <div className="silicon-wafer-bg min-h-screen w-full overflow-x-hidden text-zinc-900">
-      <div className="w-full px-3 sm:px-5 py-3.5">
+    <div className="silicon-wafer-bg relative min-h-screen w-full overflow-x-hidden text-slate-800">
+      <AnimatedBackdrop />
+      <div className="relative z-10 w-full px-3 sm:px-5 py-3.5">
         <HeaderBar
           mode={mode}
           onModeChange={setMode}
