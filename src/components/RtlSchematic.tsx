@@ -212,14 +212,14 @@ export const RtlSchematic: React.FC<RtlSchematicProps> = ({
           : 'Hover any IC package on the 3D PCB to inspect stage delay';
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono text-[10px] font-bold tracking-wider text-zinc-600 uppercase">
+        <span className="font-mono text-[10.5px] font-bold tracking-wider text-[#6e4b3a] uppercase">
           {hoverDetail}
         </span>
         <div
-          className={`oled-well inline-flex items-center gap-1.5 rounded px-2.5 py-0.5 font-mono text-[10.5px] font-bold tabular-nums ${
-            allGood ? 'text-emerald-400' : 'text-rose-400'
+          className={`oled-well inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 font-mono text-[10.5px] font-bold tabular-nums ${
+            allGood ? 'text-emerald-300' : 'text-rose-300'
           }`}
         >
           <span>{diagnosticBadge}</span>
@@ -228,7 +228,7 @@ export const RtlSchematic: React.FC<RtlSchematicProps> = ({
 
       {/* 3D Perspective Stage */}
       <div
-        className="rounded border border-[#8e8b82] bg-[#14281f] p-2 overflow-hidden shadow-[inset_0_3px_12px_rgba(0,0,0,0.55)]"
+        className="rounded-xl border border-[#3c2b52] bg-[#161e26] p-2.5 overflow-hidden shadow-[inset_0_3px_14px_rgba(8,4,16,0.75)]"
         style={{ perspective: '1100px' }}
       >
         <div

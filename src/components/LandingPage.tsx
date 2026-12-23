@@ -194,7 +194,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onEnterStudio }) => {
             {modules.map((m) => (
               <div
                 key={m.title}
-                className="obsidian-glass rounded-2xl p-6 flex flex-col justify-between gap-4 h-full"
+                className="obsidian-glass rounded-2xl p-6 flex flex-col justify-between gap-4 h-full hover:-translate-y-0.5 transition-transform duration-200"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">

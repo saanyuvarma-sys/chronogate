@@ -33,30 +33,30 @@ const CollapsibleSection: React.FC<SectionProps> = ({
 }) => {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="obsidian-subpanel rounded overflow-hidden transition-all">
+    <div className="obsidian-subpanel rounded-xl overflow-hidden transition-all">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between px-3 py-2 text-left hover:bg-black/[0.03] transition-colors border-b border-[#c5c1b7]"
+        className="flex w-full items-center justify-between px-3.5 py-2.5 text-left hover:bg-white/40 transition-colors border-b border-orange-200/60"
       >
         <div className="flex items-center gap-2">
           {icon}
-          <span className="font-mono text-[10.5px] font-bold tracking-[0.12em] text-zinc-800 uppercase">
+          <span className="font-mono text-[10.5px] font-bold tracking-[0.1em] text-[#3b2318] uppercase">
             {title}
           </span>
           {badge && (
-            <span className="rounded border border-purple-700/30 bg-purple-600/15 px-1.5 py-0.5 font-mono text-[9px] font-bold text-purple-800">
+            <span className="rounded-full border border-violet-300 bg-violet-100 px-1.5 py-0.5 font-mono text-[9px] font-bold text-violet-700">
               {badge}
             </span>
           )}
         </div>
         <ChevronDown
-          className={`h-3.5 w-3.5 text-zinc-600 transition-transform duration-150 ${
+          className={`h-3.5 w-3.5 text-[#7c5643] transition-transform duration-150 ${
             open ? 'rotate-180' : ''
           }`}
         />
       </button>
-      {open && <div className="px-3 pb-3 pt-2.5 space-y-3">{children}</div>}
+      {open && <div className="px-3.5 pb-3.5 pt-3 space-y-3">{children}</div>}
     </div>
   );
 };
@@ -84,7 +84,7 @@ const SliderRow: React.FC<SliderRowProps> = ({
   max,
   step,
   unit,
-  accent = '#0f766e',
+  accent = '#fb7185',
   extraBadge,
   hint,
   centerZero,
@@ -104,28 +104,26 @@ const SliderRow: React.FC<SliderRowProps> = ({
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0">
-          <span className="text-[11px] font-bold tracking-wide text-zinc-800 truncate">
-            {label}
-          </span>
-          <span className="font-mono text-[10px] text-zinc-500">{symbol}</span>
+          <span className="text-[11.5px] font-bold text-[#2e1a12] truncate">{label}</span>
+          <span className="font-mono text-[10px] text-[#8a6552]">{symbol}</span>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
           {extraBadge && (
-            <span className="oled-well rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold text-teal-300 tabular-nums">
+            <span className="oled-well rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold text-teal-300 tabular-nums">
               {extraBadge}
             </span>
           )}
-          <span className="oled-well rounded px-2 py-0.5 font-mono text-[11px] font-bold text-amber-300 tabular-nums min-w-[66px] text-right">
+          <span className="oled-well rounded-full px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-amber-200 tabular-nums min-w-[66px] text-right">
             {sign}
             {formatted} {unit}
           </span>
         </div>
       </div>
 
-      {/* Milled Fader Track + Calibration Tick Marks */}
-      <div className="relative pt-1 pb-2">
+      {/* Smooth Peach Fader Track */}
+      <div className="relative pt-1 pb-1.5">
         {centerZero && (
-          <div className="pointer-events-none absolute left-1/2 top-0.5 h-3 w-0.5 -translate-x-1/2 bg-orange-600 z-10" />
+          <div className="pointer-events-none absolute left-1/2 top-0.5 h-3 w-0.5 -translate-x-1/2 rounded-full bg-orange-500/80 z-10" />
         )}
         <input
           type="range"
@@ -146,15 +144,15 @@ const SliderRow: React.FC<SliderRowProps> = ({
           {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((tick) => (
             <span
               key={tick}
-              className={`w-px ${
-                tick % 4 === 0 ? 'h-1.5 bg-zinc-600' : 'h-1 bg-zinc-400'
+              className={`w-px rounded-full ${
+                tick % 4 === 0 ? 'h-1.5 bg-orange-400/70' : 'h-1 bg-orange-300/50'
               }`}
             />
           ))}
         </div>
       </div>
 
-      {hint && <p className="text-[10.5px] leading-snug text-zinc-600">{hint}</p>}
+      {hint && <p className="text-[10.5px] leading-snug text-[#6e4b3a]">{hint}</p>}
     </div>
   );
 };
@@ -168,42 +166,42 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
   const topologies: { id: TopologyType; label: string }[] = [
     { id: 'single_ff', label: '1-FF' },
     { id: 'two_ff_sync', label: '2-FF CDC' },
-    { id: 'toggle_pulse_sync', label: 'TOGGLE' },
+    { id: 'toggle_pulse_sync', label: 'Toggle' },
   ];
 
   return (
-    <aside className="obsidian-glass rounded-md p-3 flex flex-col gap-2.5 h-full">
-      <div className="flex items-center justify-between px-1 pb-2 border-b border-[#c5c1b7]">
+    <aside className="obsidian-glass rounded-2xl p-4 flex flex-col gap-3 h-full">
+      <div className="flex items-center justify-between pb-2.5 border-b border-orange-200/70">
         <div className="flex items-center gap-2">
-          <Sliders className="h-3.5 w-3.5 text-orange-600" />
-          <h2 className="font-mono text-[11px] font-bold tracking-[0.14em] text-zinc-900 uppercase">
+          <Sliders className="h-4 w-4 text-orange-500" />
+          <h2 className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#2e1a12] uppercase">
             Signal Controls
           </h2>
         </div>
-        <span className="oled-well rounded px-2 py-0.5 font-mono text-[10.5px] font-bold text-teal-300 tabular-nums">
+        <span className="oled-well rounded-full px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-teal-300 tabular-nums">
           {analysis.freqMhz.toFixed(1)} MHz
         </span>
       </div>
 
-      {/* Physical Topology Selector Switch Bank */}
-      <div className="obsidian-subpanel rounded p-2.5 space-y-2">
+      {/* Capture Stage Selector */}
+      <div className="obsidian-subpanel rounded-xl p-3 space-y-2">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] font-bold text-zinc-800 uppercase tracking-[0.12em] flex items-center gap-1.5">
-            <Layers className="h-3.5 w-3.5 text-teal-700" />
+          <span className="font-mono text-[10px] font-bold text-[#3b2318] uppercase tracking-[0.1em] flex items-center gap-1.5">
+            <Layers className="h-3.5 w-3.5 text-rose-500" />
             Capture Stage
           </span>
-          <label className="inline-flex items-center gap-1.5 cursor-pointer font-mono text-[10px] font-bold text-zinc-700 hover:text-zinc-950 uppercase">
+          <label className="inline-flex items-center gap-1.5 cursor-pointer font-mono text-[10px] font-bold text-[#5c3d2e] hover:text-[#2e1a12] uppercase">
             <input
               type="checkbox"
               checked={params.isAsyncDomain}
               onChange={(e) => onChange({ isAsyncDomain: e.target.checked })}
-              className="h-3.5 w-3.5 rounded-sm border-zinc-500 accent-orange-600"
+              className="h-3.5 w-3.5 rounded accent-orange-500"
             />
             <span>Async</span>
           </label>
         </div>
 
-        <div className="grid grid-cols-3 gap-1">
+        <div className="grid grid-cols-3 gap-1.5">
           {topologies.map((t) => {
             const active = params.topology === t.id;
             return (
@@ -211,16 +209,11 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
                 key={t.id}
                 type="button"
                 onClick={() => onChange({ topology: t.id })}
-                className={`flex items-center justify-center gap-1.5 rounded py-1.5 px-1 font-mono text-[10.5px] font-bold transition-all ${
-                  active ? 'hw-key-active text-teal-300' : 'hw-key text-zinc-700 hover:text-black'
+                className={`flex items-center justify-center rounded-full py-1.5 px-1 font-mono text-[10.5px] font-bold transition-all ${
+                  active ? 'hw-key-active' : 'hw-key text-[#3b2318]'
                 }`}
               >
-                <span
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    active ? 'bg-teal-400' : 'bg-zinc-400'
-                  }`}
-                />
-                <span>{t.label}</span>
+                {t.label}
               </button>
             );
           })}
@@ -230,7 +223,7 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
       {/* Clock & Skew */}
       <CollapsibleSection
         title="Clock & Skew"
-        icon={<Clock className="h-3.5 w-3.5 text-teal-700" />}
+        icon={<Clock className="h-3.5 w-3.5 text-orange-500" />}
         defaultOpen={true}
       >
         <SliderRow
@@ -241,11 +234,11 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
           max={20.0}
           step={0.1}
           unit="ns"
-          accent="#0f766e"
+          accent="#fb7185"
           extraBadge={`${analysis.freqMhz.toFixed(0)} MHz`}
           hint={
             mode === 'student'
-              ? 'Time between consecutive rising clock edges (1 / Frequency).'
+              ? 'Time between rising clock edges (1 / Frequency).'
               : undefined
           }
           onChange={(tClk) => onChange({ tClk })}
@@ -259,7 +252,7 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
           step={0.05}
           unit="ns"
           centerZero
-          accent="#d97706"
+          accent="#f97316"
           hint={
             mode === 'student'
               ? 'Positive skew delays capture clock (helps Setup, hurts Hold).'
@@ -272,7 +265,7 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
       {/* Datapath Delays */}
       <CollapsibleSection
         title="Datapath Delays"
-        icon={<Cpu className="h-3.5 w-3.5 text-emerald-700" />}
+        icon={<Cpu className="h-3.5 w-3.5 text-emerald-600" />}
         defaultOpen={true}
       >
         <SliderRow
@@ -283,10 +276,10 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
           max={25.0}
           step={0.1}
           unit="ns"
-          accent="#15803d"
+          accent="#10b981"
           hint={
             mode === 'student'
-              ? 'Propagation delay through logic gates between Flip-Flops.'
+              ? 'Delay through logic gates between Flip-Flops.'
               : undefined
           }
           onChange={(tComb) => onChange({ tComb })}
@@ -299,7 +292,7 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
           max={2.5}
           step={0.05}
           unit="ns"
-          accent="#0f766e"
+          accent="#fb7185"
           onChange={(tC2q) => onChange({ tC2q })}
         />
       </CollapsibleSection>
@@ -307,7 +300,7 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
       {/* Flip-Flop Library */}
       <CollapsibleSection
         title="FF Cell Timing"
-        icon={<Layers className="h-3.5 w-3.5 text-amber-700" />}
+        icon={<Layers className="h-3.5 w-3.5 text-amber-600" />}
         defaultOpen={true}
       >
         <SliderRow
@@ -318,7 +311,7 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
           max={2.5}
           step={0.05}
           unit="ns"
-          accent="#d97706"
+          accent="#f59e0b"
           onChange={(tSetup) => onChange({ tSetup })}
         />
         <SliderRow
@@ -329,7 +322,7 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
           max={2.5}
           step={0.05}
           unit="ns"
-          accent="#d97706"
+          accent="#f59e0b"
           onChange={(tHold) => onChange({ tHold })}
         />
       </CollapsibleSection>
@@ -338,7 +331,7 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
       {mode === 'senior' && (
         <CollapsibleSection
           title="Signoff & CDC"
-          icon={<ShieldAlert className="h-3.5 w-3.5 text-purple-700" />}
+          icon={<ShieldAlert className="h-3.5 w-3.5 text-violet-600" />}
           badge="RTL"
           defaultOpen={true}
         >
@@ -350,7 +343,7 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
             max={1.0}
             step={0.02}
             unit="ns"
-            accent="#7e22ce"
+            accent="#8b5cf6"
             onChange={(tJitter) => onChange({ tJitter })}
           />
           <SliderRow
@@ -361,7 +354,7 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
             max={15}
             step={1}
             unit="%"
-            accent="#7e22ce"
+            accent="#8b5cf6"
             onChange={(ocvDeratePct) => onChange({ ocvDeratePct })}
           />
           <SliderRow
@@ -372,7 +365,7 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
             max={4}
             step={1}
             unit="cyc"
-            accent="#7e22ce"
+            accent="#8b5cf6"
             onChange={(mcp) => onChange({ mcp })}
           />
           <SliderRow
@@ -383,7 +376,7 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
             max={150}
             step={5}
             unit="ps"
-            accent="#be123c"
+            accent="#f43f5e"
             onChange={(tauPs) => onChange({ tauPs })}
           />
         </CollapsibleSection>

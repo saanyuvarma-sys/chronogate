@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Camera, CameraOff, Crosshair, Radio, Sparkles, Upload } from 'lucide-react';
+import { Camera, CameraOff, Cpu, Crosshair, Radio, Upload } from 'lucide-react';
 import { TimingParams } from '../types/timing';
 
 interface CircuitVisionProps {
@@ -335,11 +335,11 @@ export const CircuitVision: React.FC<CircuitVisionProps> = ({
 
   return (
     <div className="space-y-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-rose-200/80">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-orange-200/70">
         <div className="flex items-center gap-2">
           <Crosshair className="h-3.5 w-3.5 text-rose-500" />
-          <h2 className="font-mono text-[11px] font-bold tracking-[0.12em] text-slate-800 uppercase">
-            Optical Circuit Probe (Camera / Image)
+          <h2 className="font-mono text-[11px] font-bold tracking-[0.1em] text-[#2e1a12] uppercase">
+            Optical Circuit Probe
           </h2>
         </div>
 
@@ -350,29 +350,29 @@ export const CircuitVision: React.FC<CircuitVisionProps> = ({
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10.5px] font-bold uppercase transition-all ${
               cameraOn
                 ? 'bg-rose-500 text-white shadow-md'
-                : 'hw-key text-slate-800'
+                : 'hw-key text-[#3b2318]'
             }`}
           >
             {cameraOn ? <CameraOff className="h-3.5 w-3.5" /> : <Camera className="h-3.5 w-3.5 text-rose-500" />}
-            <span>{cameraOn ? 'STOP CAM' : 'CAMERA ON'}</span>
+            <span>{cameraOn ? 'Stop Cam' : 'Camera On'}</span>
           </button>
 
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="hw-key inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10.5px] font-bold text-slate-800 uppercase"
+            className="hw-key inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10.5px] font-bold text-[#3b2318] uppercase"
           >
             <Upload className="h-3.5 w-3.5 text-violet-500" />
-            <span>UPLOAD CIRCUIT</span>
+            <span>Upload</span>
           </button>
 
           <button
             type="button"
             onClick={loadDemoCircuit}
-            className="hw-key inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10.5px] font-bold text-amber-700 uppercase"
+            className="hw-key inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10.5px] font-bold text-orange-700 uppercase"
           >
-            <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-            <span>DEMO PCB</span>
+            <Cpu className="h-3.5 w-3.5 text-orange-500" />
+            <span>Demo PCB</span>
           </button>
 
           <label className="hw-key inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 cursor-pointer font-mono text-[10px] font-bold text-slate-700 uppercase">

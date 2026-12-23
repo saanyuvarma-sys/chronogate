@@ -63,17 +63,15 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   const solvedCount = CHALLENGES.filter((c) => c.checkPassed(params, analysis)).length;
 
   return (
-    <aside className="obsidian-glass rounded-md p-3 flex flex-col gap-3 h-full justify-between">
+    <aside className="obsidian-glass rounded-2xl p-4 flex flex-col gap-3 h-full justify-between">
       <div className="space-y-3">
-        {/* Hardware Softkey Tab Bar */}
-        <div className="obsidian-subpanel grid grid-cols-3 gap-1 rounded p-1">
+        {/* Soft Pill Tab Bar */}
+        <div className="obsidian-subpanel grid grid-cols-3 gap-1 rounded-full p-1">
           <button
             type="button"
             onClick={() => setTab('timing')}
-            className={`flex items-center justify-center gap-1.5 rounded py-1.5 font-mono text-[10.5px] font-bold uppercase transition-all ${
-              tab === 'timing'
-                ? 'hw-key-active text-teal-300'
-                : 'hw-key text-zinc-700 hover:text-black'
+            className={`flex items-center justify-center gap-1.5 rounded-full py-1.5 font-mono text-[10.5px] font-bold uppercase transition-all ${
+              tab === 'timing' ? 'hw-key-active' : 'text-[#5c3d2e] hover:text-[#2e1a12]'
             }`}
           >
             <Gauge className="h-3.5 w-3.5" />
@@ -82,10 +80,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
           <button
             type="button"
             onClick={() => setTab('sdc')}
-            className={`flex items-center justify-center gap-1.5 rounded py-1.5 font-mono text-[10.5px] font-bold uppercase transition-all ${
-              tab === 'sdc'
-                ? 'hw-key-active text-purple-300'
-                : 'hw-key text-zinc-700 hover:text-black'
+            className={`flex items-center justify-center gap-1.5 rounded-full py-1.5 font-mono text-[10.5px] font-bold uppercase transition-all ${
+              tab === 'sdc' ? 'hw-key-active' : 'text-[#5c3d2e] hover:text-[#2e1a12]'
             }`}
           >
             <FileCode2 className="h-3.5 w-3.5" />
@@ -94,29 +90,27 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
           <button
             type="button"
             onClick={() => setTab('challenges')}
-            className={`flex items-center justify-center gap-1.5 rounded py-1.5 font-mono text-[10.5px] font-bold uppercase transition-all ${
-              tab === 'challenges'
-                ? 'hw-key-active text-amber-300'
-                : 'hw-key text-zinc-700 hover:text-black'
+            className={`flex items-center justify-center gap-1.5 rounded-full py-1.5 font-mono text-[10.5px] font-bold uppercase transition-all ${
+              tab === 'challenges' ? 'hw-key-active' : 'text-[#5c3d2e] hover:text-[#2e1a12]'
             }`}
           >
             <Award className="h-3.5 w-3.5" />
-            <span>LAB {solvedCount}/3</span>
+            <span>Lab {solvedCount}/3</span>
           </button>
         </div>
 
         {/* TAB 1: Timing & MTBF Breakdown */}
         {tab === 'timing' && (
-          <div className="space-y-2.5">
-            {/* Setup Slack OLED Meter */}
-            <div className="obsidian-subpanel rounded p-3">
+          <div className="space-y-3">
+            {/* Setup Slack Card */}
+            <div className="obsidian-subpanel rounded-xl p-3.5">
               <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[10.5px] font-bold tracking-[0.12em] text-zinc-800 uppercase">
+                <span className="font-mono text-[10.5px] font-bold tracking-[0.08em] text-[#3b2318] uppercase">
                   Setup Slack (Max)
                 </span>
                 <span
-                  className={`oled-well rounded px-2.5 py-0.5 font-mono text-sm font-bold tabular-nums ${
-                    analysis.setupMet ? 'text-emerald-400' : 'text-rose-400'
+                  className={`oled-well rounded-full px-3 py-0.5 font-mono text-xs font-bold tabular-nums ${
+                    analysis.setupMet ? 'text-emerald-300' : 'text-rose-300'
                   }`}
                 >
                   {analysis.setupSlackNs >= 0 ? '+' : ''}
@@ -125,34 +119,34 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               </div>
 
               {mode === 'student' ? (
-                <p className="text-[11.5px] text-zinc-700 leading-relaxed">
+                <p className="text-[11.5px] text-[#5c3d2e] leading-relaxed">
                   {analysis.setupMet
                     ? 'Data arrives cleanly before the capture clock edge minus setup time.'
                     : 'Data arrives too late. Lower T_comb, increase T_clk, or use Multi-Cycle Path.'}
                 </p>
               ) : (
-                <div className="oled-well rounded p-2 font-mono text-[10.5px] tabular-nums space-y-1 text-zinc-300">
-                  <div className="flex justify-between">
-                    <span className="text-zinc-500">REQ (N·Tclk+Tsk-Tsu-Jit)</span>
+                <div className="oled-well rounded-xl p-2.5 font-mono text-[10.5px] tabular-nums space-y-1 text-slate-200">
+                  <div className="flex justify-between gap-2">
+                    <span className="text-slate-400">REQ (N·Tclk+Tsk-Tsu-Jit)</span>
                     <span className="text-amber-300">{analysis.requiredSetupNs.toFixed(2)} ns</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-zinc-500">ARR ((Tc2q+Tcomb)·OCV+)</span>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-slate-400">ARR ((Tc2q+Tcomb)·OCV+)</span>
                     <span className="text-teal-300">{analysis.maxArrivalNs.toFixed(2)} ns</span>
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Hold Slack OLED Meter */}
-            <div className="obsidian-subpanel rounded p-3">
+            {/* Hold Slack Card */}
+            <div className="obsidian-subpanel rounded-xl p-3.5">
               <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[10.5px] font-bold tracking-[0.12em] text-zinc-800 uppercase">
+                <span className="font-mono text-[10.5px] font-bold tracking-[0.08em] text-[#3b2318] uppercase">
                   Hold Slack (Min)
                 </span>
                 <span
-                  className={`oled-well rounded px-2.5 py-0.5 font-mono text-sm font-bold tabular-nums ${
-                    analysis.holdMet ? 'text-emerald-400' : 'text-rose-400'
+                  className={`oled-well rounded-full px-3 py-0.5 font-mono text-xs font-bold tabular-nums ${
+                    analysis.holdMet ? 'text-emerald-300' : 'text-rose-300'
                   }`}
                 >
                   {analysis.holdSlackNs >= 0 ? '+' : ''}
@@ -161,52 +155,52 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               </div>
 
               {mode === 'student' ? (
-                <p className="text-[11.5px] text-zinc-700 leading-relaxed">
+                <p className="text-[11.5px] text-[#5c3d2e] leading-relaxed">
                   {analysis.holdMet
                     ? 'New data holds steady long enough after the clock edge.'
-                    : 'Hold race condition! New data overwrites FF too fast. Increase T_comb or reduce +T_skew.'}
+                    : 'Hold race condition. New data overwrites FF too fast. Increase T_comb or reduce +T_skew.'}
                 </p>
               ) : (
-                <div className="oled-well rounded p-2 font-mono text-[10.5px] tabular-nums space-y-1 text-zinc-300">
-                  <div className="flex justify-between">
-                    <span className="text-zinc-500">ARR ((Tc2q+Tcomb)·OCV-)</span>
+                <div className="oled-well rounded-xl p-2.5 font-mono text-[10.5px] tabular-nums space-y-1 text-slate-200">
+                  <div className="flex justify-between gap-2">
+                    <span className="text-slate-400">ARR ((Tc2q+Tcomb)·OCV-)</span>
                     <span className="text-teal-300">{analysis.minArrivalNs.toFixed(2)} ns</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-zinc-500">REQ (Tskew+Thold+Jit)</span>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-slate-400">REQ (Tskew+Thold+Jit)</span>
                     <span className="text-amber-300">{analysis.requiredHoldNs.toFixed(2)} ns</span>
                   </div>
                 </div>
               )}
             </div>
 
-            {/* CDC & MTBF OLED Meter */}
-            <div className="obsidian-subpanel rounded p-3">
+            {/* CDC & MTBF Meter */}
+            <div className="obsidian-subpanel rounded-xl p-3.5">
               <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[10.5px] font-bold tracking-[0.12em] text-zinc-800 uppercase">
+                <span className="font-mono text-[10.5px] font-bold tracking-[0.08em] text-[#3b2318] uppercase">
                   CDC MTBF Meter
                 </span>
                 <span
-                  className={`oled-well rounded px-2.5 py-0.5 font-mono text-xs font-bold tabular-nums ${
-                    analysis.mtbfSafe ? 'text-emerald-400' : 'text-rose-400'
+                  className={`oled-well rounded-full px-3 py-0.5 font-mono text-xs font-bold tabular-nums ${
+                    analysis.mtbfSafe ? 'text-emerald-300' : 'text-rose-300'
                   }`}
                 >
                   {analysis.mtbfFormatted}
                 </span>
               </div>
 
-              <div className="oled-well rounded p-2 font-mono text-[10.5px] tabular-nums space-y-1 text-zinc-300">
+              <div className="oled-well rounded-xl p-2.5 font-mono text-[10.5px] tabular-nums space-y-1 text-slate-200">
                 <div className="flex justify-between">
-                  <span className="text-zinc-500">Resolution Tr</span>
-                  <span className="text-purple-300">{analysis.resolutionTimeNs.toFixed(2)} ns</span>
+                  <span className="text-slate-400">Resolution Tr</span>
+                  <span className="text-violet-300">{analysis.resolutionTimeNs.toFixed(2)} ns</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-zinc-500">Flop Tau (τ)</span>
+                  <span className="text-slate-400">Flop Tau (τ)</span>
                   <span>{params.tauPs} ps</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-zinc-500">CDC Signoff</span>
-                  <span className={analysis.mtbfSafe ? 'text-emerald-400' : 'text-rose-400'}>
+                  <span className="text-slate-400">CDC Signoff</span>
+                  <span className={analysis.mtbfSafe ? 'text-emerald-300' : 'text-rose-300'}>
                     {params.isAsyncDomain && params.topology === 'single_ff'
                       ? 'UNSYNCHRONIZED FAIL'
                       : analysis.mtbfSafe
@@ -235,36 +229,36 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
         {/* TAB 2: Live .SDC Constraints */}
         {tab === 'sdc' && (
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-[10.5px] font-bold text-zinc-800 uppercase tracking-[0.12em]">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[10.5px] font-bold text-[#3b2318] uppercase tracking-[0.08em]">
                 Synopsys .SDC Output
               </span>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={handleCopySdc}
-                  className="hw-key inline-flex items-center gap-1 rounded px-2.5 py-1 font-mono text-[10.5px] font-bold text-zinc-800"
+                  className="hw-key inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-[10px] font-bold text-[#3b2318]"
                 >
                   {copied ? (
                     <Check className="h-3 w-3 text-emerald-600" />
                   ) : (
                     <Copy className="h-3 w-3" />
                   )}
-                  <span>{copied ? 'COPIED' : 'COPY'}</span>
+                  <span>{copied ? 'Copied' : 'Copy'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleDownloadSdc}
-                  className="hw-key inline-flex items-center gap-1 rounded px-2.5 py-1 font-mono text-[10.5px] font-bold text-purple-800"
+                  className="hw-key inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-[10px] font-bold text-orange-700"
                 >
                   <Download className="h-3 w-3" />
-                  <span>SAVE .SDC</span>
+                  <span>Save .SDC</span>
                 </button>
               </div>
             </div>
 
-            <pre className="oled-well rounded p-3 font-mono text-[10.5px] leading-relaxed text-emerald-300/90 overflow-x-auto whitespace-pre">
+            <pre className="oled-well rounded-xl p-3.5 font-mono text-[10.5px] leading-relaxed text-emerald-300 overflow-x-auto whitespace-pre">
               {sdcText}
             </pre>
           </div>
@@ -279,8 +273,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               return (
                 <div
                   key={ch.id}
-                  className={`obsidian-subpanel rounded p-2.5 space-y-2 border ${
-                    passed ? 'border-emerald-600/50 bg-emerald-500/10' : 'border-[#c2beb4]'
+                  className={`obsidian-subpanel rounded-xl p-3 space-y-2 border ${
+                    passed ? 'border-emerald-400/70 bg-emerald-50/70' : 'border-orange-200/70'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -289,28 +283,28 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         {passed ? (
                           <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                         ) : (
-                          <AlertTriangle className="h-3.5 w-3.5 text-orange-600 shrink-0" />
+                          <AlertTriangle className="h-3.5 w-3.5 text-orange-500 shrink-0" />
                         )}
-                        <h3 className="text-xs font-bold text-zinc-900">{ch.title}</h3>
+                        <h3 className="text-xs font-bold text-[#2e1a12]">{ch.title}</h3>
                       </div>
-                      <span className="inline-block mt-1 font-mono text-[9.5px] text-zinc-600 uppercase">
-                        [{ch.difficulty}]
+                      <span className="inline-block mt-1 font-mono text-[9.5px] text-[#7c5643] uppercase">
+                        {ch.difficulty}
                       </span>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => onSelectScenario(ch.scenarioId)}
-                      className="hw-key inline-flex shrink-0 items-center gap-1 rounded px-2 py-1 font-mono text-[10px] font-bold text-teal-800 uppercase"
+                      className="hw-key inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 font-mono text-[10px] font-bold text-rose-600 uppercase"
                     >
                       <Play className="h-3 w-3" />
-                      <span>LOAD</span>
+                      <span>Load</span>
                     </button>
                   </div>
 
-                  <p className="text-[11px] text-zinc-700 leading-relaxed">{ch.objective}</p>
-                  <div className="font-mono text-[10px] text-zinc-600 flex items-center gap-1.5">
-                    <ShieldCheck className="h-3 w-3 text-emerald-700 shrink-0" />
+                  <p className="text-[11px] text-[#5c3d2e] leading-relaxed">{ch.objective}</p>
+                  <div className="font-mono text-[10px] text-[#6e4b3a] flex items-center gap-1.5">
+                    <ShieldCheck className="h-3 w-3 text-emerald-600 shrink-0" />
                     <span>{ch.criteriaText}</span>
                   </div>
 
@@ -318,13 +312,13 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                     <button
                       type="button"
                       onClick={() => setOpenHintId(showHint ? null : ch.id)}
-                      className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-orange-700 hover:text-orange-900 uppercase"
+                      className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-orange-600 hover:text-orange-800 uppercase"
                     >
                       <HelpCircle className="h-3 w-3" />
-                      <span>{showHint ? 'HIDE HINT' : 'SHOW HINT'}</span>
+                      <span>{showHint ? 'Hide Hint' : 'Show Hint'}</span>
                     </button>
                     {showHint && (
-                      <p className="oled-well mt-1.5 rounded p-2 text-[11px] text-amber-200/90 leading-relaxed">
+                      <p className="oled-well mt-1.5 rounded-xl p-2.5 text-[11px] text-amber-200 leading-relaxed">
                         {ch.hint}
                       </p>
                     )}
@@ -336,10 +330,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         )}
       </div>
 
-      {/* Bottom Instrument Status Strip */}
-      <div className="oled-well rounded px-2.5 py-1.5 flex items-center justify-between font-mono text-[10px] text-zinc-400 tabular-nums uppercase">
-        <span>MODE: {mode === 'senior' ? 'SIGNOFF_RTL' : 'GUIDED'}</span>
-        <span className="text-teal-300">
+      {/* Bottom Status Strip */}
+      <div className="oled-well rounded-full px-3.5 py-1.5 flex items-center justify-between font-mono text-[10px] text-slate-300 tabular-nums uppercase">
+        <span>Mode: {mode === 'senior' ? 'Signoff RTL' : 'Beginner'}</span>
+        <span className="text-teal-300 font-semibold">
           F_MAX:{' '}
           {(
             1000 /

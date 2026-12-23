@@ -210,18 +210,18 @@ export function App() {
 
         {/* Timing Blitz Arcade HUD Banner */}
         {gameActive && (
-          <div className="oled-well rounded-md px-4 py-3 mb-3.5 space-y-2.5 border-2 border-orange-500/80">
+          <div className="oled-well rounded-2xl px-4 sm:px-5 py-3.5 mb-4 space-y-2.5 border border-rose-400/50">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <span className="rounded bg-orange-600 px-2 py-0.5 font-mono text-[10.5px] font-bold text-white uppercase">
-                  {gameWon ? 'ALL 4 WAVES CLEARED!' : `${currentWave.title} (${waveIdx + 1}/4)`}
+                <span className="rounded-full bg-gradient-to-r from-orange-400 to-rose-500 px-3 py-0.5 font-mono text-[10.5px] font-bold text-white uppercase shrink-0">
+                  {gameWon ? 'All 4 Waves Cleared' : `${currentWave.title} (${waveIdx + 1}/4)`}
                 </span>
-                <span className="font-mono text-xs text-zinc-200 truncate">
+                <span className="font-mono text-xs text-slate-100 truncate">
                   {waveBanner ? (
-                    <strong className="text-emerald-400">{waveBanner}</strong>
+                    <strong className="text-emerald-300">{waveBanner}</strong>
                   ) : gameWon ? (
                     <strong className="text-amber-300">
-                      FINAL SCORE: {score} PTS — SILICON SIGNOFF CHAMPION!
+                      Final Score: {score} pts — Timing Signoff Champion
                     </strong>
                   ) : (
                     currentWave.brief
@@ -229,14 +229,14 @@ export function App() {
                 </span>
               </div>
 
-              <div className="flex items-center gap-3 font-mono text-xs tabular-nums shrink-0">
+              <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs tabular-nums shrink-0">
                 <button
                   type="button"
                   onClick={() => setShowHowToPlay((h) => !h)}
-                  className="inline-flex items-center gap-1 rounded border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-[10px] text-amber-300 hover:text-white"
+                  className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] text-amber-200 hover:bg-white/20"
                 >
                   <HelpCircle className="h-3 w-3" />
-                  <span>{showHowToPlay ? 'HIDE GUIDE' : 'HOW TO PLAY'}</span>
+                  <span>{showHowToPlay ? 'Hide Guide' : 'How to Play'}</span>
                 </button>
                 <button
                   type="button"
@@ -246,16 +246,16 @@ export function App() {
                     setStreak(1);
                     loadWave(0);
                   }}
-                  className="inline-flex items-center gap-1 rounded border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-[10px] text-teal-300 hover:text-white"
+                  className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] text-teal-200 hover:bg-white/20"
                 >
                   <RotateCcw className="h-3 w-3" />
-                  <span>RESTART</span>
+                  <span>Restart</span>
                 </button>
                 <div className="flex items-center gap-1 text-amber-300">
                   <Trophy className="h-3.5 w-3.5" />
                   <span>{score}</span>
                 </div>
-                <div className="flex items-center gap-1 text-orange-400">
+                <div className="flex items-center gap-1 text-orange-300">
                   <Flame className="h-3.5 w-3.5" />
                   <span>×{streak}</span>
                 </div>
@@ -263,16 +263,16 @@ export function App() {
                   <Timer className="h-3.5 w-3.5" />
                   <span>{timeLeft.toFixed(0)}s</span>
                 </div>
-                <div className="w-24 h-2.5 rounded bg-zinc-800 overflow-hidden border border-zinc-700" title="Hold TIMING MET to fill Lock Bar">
+                <div className="w-24 h-2.5 rounded-full bg-white/10 overflow-hidden border border-white/15" title="Hold TIMING MET to fill Lock Bar">
                   <div
-                    className="h-full bg-emerald-400 transition-all duration-100"
+                    className="h-full bg-gradient-to-r from-emerald-400 to-teal-300 transition-all duration-100"
                     style={{ width: `${lockProgress}%` }}
                   />
                 </div>
                 <button
                   type="button"
                   onClick={handleToggleGame}
-                  className="text-zinc-400 hover:text-white"
+                  className="text-slate-400 hover:text-white"
                   title="Exit Timing Blitz"
                 >
                   <X className="h-4 w-4" />
@@ -280,61 +280,50 @@ export function App() {
               </div>
             </div>
 
-            {/* Step-by-Step How-To-Play Card (shown at start or toggled) */}
             {showHowToPlay && (
-              <div className="rounded bg-zinc-900/90 border border-zinc-700 p-3 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-200">
+              <div className="rounded-xl bg-white/5 border border-white/10 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-200">
                 <div className="space-y-1 font-mono text-[11px]">
-                  <div className="text-amber-300 font-bold uppercase">
-                    HOW TO PLAY TIMING BLITZ:
-                  </div>
+                  <div className="text-amber-300 font-bold uppercase">How to Play Timing Blitz</div>
+                  <div>1. Watch the <strong className="text-rose-300">VIOLATION</strong> badge on the top-right.</div>
                   <div>
-                    1. Look at the <strong className="text-rose-400">VIOLATION</strong> badge on the top-right.
+                    2. Adjust the <strong>Left Signal Controls</strong> (<span className="text-emerald-300">Comb. Logic</span>,{' '}
+                    <span className="text-teal-300">Clock Period</span>, <span className="text-amber-300">Clock Skew</span>, or{' '}
+                    <span className="text-teal-300">2-FF CDC</span>) until status turns <strong className="text-emerald-300">TIMING MET</strong>.
                   </div>
-                  <div>
-                    2. Use the <strong>Left Signal Controls</strong> (slide{' '}
-                    <span className="text-emerald-300">Comb. Logic</span>,{' '}
-                    <span className="text-teal-300">Clock Period</span>,{' '}
-                    <span className="text-amber-300">Clock Skew</span>, or click{' '}
-                    <span className="text-teal-300">2-FF CDC</span>) until the status turns{' '}
-                    <strong className="text-emerald-400">TIMING MET</strong>.
-                  </div>
-                  <div>
-                    3. Hold <strong className="text-emerald-400">TIMING MET</strong> for 1 second so the green Lock Bar hits 100% to clear the wave!
-                  </div>
+                  <div>3. Hold <strong className="text-emerald-300">TIMING MET</strong> for 1 second to fill the Lock Bar to 100%.</div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowHowToPlay(false)}
-                  className="rounded bg-orange-600 hover:bg-orange-700 px-4 py-2 font-mono text-xs font-bold text-white uppercase"
+                  className="rounded-full bg-gradient-to-r from-orange-400 to-rose-500 hover:from-orange-500 hover:to-rose-600 px-5 py-2 font-mono text-xs font-bold text-white uppercase shadow"
                 >
-                  START WAVE!
+                  Start Wave
                 </button>
               </div>
             )}
 
-            {/* Live Actionable Control Hint while playing */}
             {!showHowToPlay && !gameWon && (
-              <div className="font-mono text-[10.5px] text-teal-300 flex items-center justify-between border-t border-zinc-800 pt-1.5">
+              <div className="font-mono text-[10.5px] text-teal-200 flex items-center justify-between border-t border-white/10 pt-2">
                 <span>
-                  LIVE HINT:{' '}
+                  Hint:{' '}
                   {currentWave.check(params, analysis.timingMet, analysis.mtbfSafe)
-                    ? '✓ LOCKING SIGNAL... HOLD STEADY!'
+                    ? 'Locking signal — hold steady.'
                     : !analysis.setupMet
-                      ? 'Setup Violation → Slide [Comb. Logic T_comb] LEFT or [Clock Period T_clk] RIGHT on the left panel.'
+                      ? 'Setup Violation — slide Comb. Logic LEFT or Clock Period RIGHT.'
                       : !analysis.holdMet
-                        ? 'Hold Violation → Slide [Comb. Logic T_comb] RIGHT or reduce [Clock Skew T_skew] on the left panel.'
+                        ? 'Hold Violation — slide Comb. Logic RIGHT or reduce Clock Skew.'
                         : params.isAsyncDomain && params.topology === 'single_ff'
-                          ? 'Async CDC Hazard → Click [2-FF CDC] button under Capture Stage on the left panel.'
-                          : 'Keep Clock Period ≤ 5.0 ns and fix Setup Slack ≥ 0!'}
+                          ? 'Async CDC Hazard — switch Capture Stage to 2-FF CDC.'
+                          : 'Keep Clock Period ≤ 5.0 ns and close Setup Slack ≥ 0.'}
                 </span>
-                <span className="text-zinc-400">LOCK: {lockProgress}%</span>
+                <span className="text-slate-300 shrink-0 ml-2">LOCK: {lockProgress}%</span>
               </div>
             )}
           </div>
         )}
 
-        {/* Three-Column Asymmetric Benchtop Instrument Layout */}
-        <main className="grid grid-cols-1 gap-3.5 xl:grid-cols-[310px_minmax(0,1fr)_360px] items-stretch">
+        {/* Three-Column Responsive Studio Layout */}
+        <main className="grid grid-cols-1 gap-4 xl:grid-cols-[310px_minmax(0,1fr)_360px] items-stretch">
           <ParameterConsole
             params={params}
             analysis={analysis}
@@ -342,24 +331,22 @@ export function App() {
             onChange={handleParamChange}
           />
 
-          <section className="flex flex-col gap-3.5 min-w-0 h-full">
-            <div className="obsidian-glass rounded-md p-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5 pb-2 border-b border-[#c5c1b7]">
+          <section className="flex flex-col gap-4 min-w-0 h-full">
+            <div className="obsidian-glass rounded-2xl p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-orange-200/70">
                 <div className="flex items-center gap-2">
-                  <Cpu className="h-3.5 w-3.5 text-teal-700" />
-                  <h2 className="font-mono text-[11px] font-bold tracking-[0.14em] text-zinc-900 uppercase">
+                  <Cpu className="h-4 w-4 text-orange-500" />
+                  <h2 className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#2e1a12] uppercase">
                     Hardware Stage &amp; Optical Probe
                   </h2>
                 </div>
 
-                <div className="obsidian-subpanel inline-flex rounded p-1 gap-1">
+                <div className="obsidian-subpanel inline-flex rounded-full p-0.5 gap-0.5">
                   <button
                     type="button"
                     onClick={() => setCenterBayTab('pcb')}
-                    className={`flex items-center gap-1.5 rounded px-2.5 py-1 font-mono text-[10px] font-bold uppercase transition-all ${
-                      centerBayTab === 'pcb'
-                        ? 'hw-key-active text-teal-300'
-                        : 'hw-key text-zinc-700 hover:text-black'
+                    className={`flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase transition-all ${
+                      centerBayTab === 'pcb' ? 'hw-key-active' : 'text-[#5c3d2e] hover:text-[#2e1a12]'
                     }`}
                   >
                     <Layers className="h-3 w-3" />
@@ -368,14 +355,12 @@ export function App() {
                   <button
                     type="button"
                     onClick={() => setCenterBayTab('probe')}
-                    className={`flex items-center gap-1.5 rounded px-2.5 py-1 font-mono text-[10px] font-bold uppercase transition-all ${
-                      centerBayTab === 'probe'
-                        ? 'hw-key-active text-orange-400'
-                        : 'hw-key text-zinc-700 hover:text-black'
+                    className={`flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase transition-all ${
+                      centerBayTab === 'probe' ? 'hw-key-active' : 'text-[#5c3d2e] hover:text-[#2e1a12]'
                     }`}
                   >
                     <Camera className="h-3 w-3" />
-                    <span>Camera / Upload Probe</span>
+                    <span>Camera / Upload</span>
                   </button>
                 </div>
               </div>
@@ -409,6 +394,28 @@ export function App() {
             onSelectScenario={handleSelectScenario}
           />
         </main>
+
+        {/* Compact Studio Footer */}
+        <footer className="obsidian-glass rounded-2xl px-5 py-3 mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] text-[#6e4b3a]">
+          <span>ChronoGate — Interactive STA &amp; CDC Studio by Saanyu Varma</span>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => setPageView('landing')}
+              className="hover:text-orange-600 transition-colors uppercase font-semibold"
+            >
+              Main Page
+            </button>
+            <a
+              href="https://github.com/saanyuvarma-sys/chronogate"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-rose-600 transition-colors uppercase font-semibold"
+            >
+              GitHub
+            </a>
+          </div>
+        </footer>
       </div>
     </div>
   );

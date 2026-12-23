@@ -123,7 +123,7 @@ export const AnimeMascot: React.FC<AnimeMascotProps> = ({
       </div>
 
       {caption && (
-        <div className="rounded-2xl rounded-tl-sm bg-white/90 border border-rose-200 px-3 py-2 shadow-sm text-xs font-medium text-slate-700 max-w-[230px]">
+        <div className="rounded-2xl rounded-tl-sm bg-white/90 border border-orange-200/80 px-3.5 py-2 shadow-sm text-xs font-medium text-[#4a2e20] max-w-[240px] leading-snug">
           {caption}
         </div>
       )}
