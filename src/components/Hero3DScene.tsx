@@ -353,8 +353,8 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
 
       {!fullBackground && (
         <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-white/80 border border-orange-200 px-3 py-1 font-mono text-[9.5px] sm:text-[10px] font-bold text-orange-700 uppercase backdrop-blur shadow-sm">
-            ✨ LIVE 3D PEACH SILICON STAGE • DRAG TO ORBIT
+          <span className="rounded-full bg-white/85 border border-orange-200 px-3 py-1 font-mono text-[9.5px] sm:text-[10px] font-bold text-orange-700 uppercase backdrop-blur shadow-sm">
+            LIVE 3D SILICON STAGE • DRAG TO ORBIT
           </span>
         </div>
       )}
@@ -369,7 +369,7 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
               : 'bg-white/90 hover:bg-white text-orange-600 border border-orange-200'
           }`}
         >
-          {faultInjected ? 'FAULT ACTIVE: CLICK TO FIX ✨' : 'INJECT 3D TIMING FAULT'}
+          {faultInjected ? 'FAULT ACTIVE: CLICK TO FIX' : 'INJECT 3D TIMING FAULT'}
         </button>
       )}
     </div>

@@ -1,58 +1,86 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 /**
- * GPU-accelerated animated pastel peach & lavender aurora + floating sparkle backdrop.
+ * Smooth 60fps Canvas pastel peach bokeh & flowing silk ribbon background.
  */
 export const AnimatedBackdrop: React.FC = () => {
-  return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      {/* Drifting Peach & Lavender Aurora Orbs */}
-      <div
-        className="absolute -top-24 -left-24 h-[420px] w-[420px] rounded-full opacity-60 blur-3xl animate-float-slow"
-        style={{
-          background: 'radial-gradient(circle, rgba(255,181,167,0.75) 0%, transparent 70%)',
-        }}
-      />
-      <div
-        className="absolute top-1/4 -right-28 h-[460px] w-[460px] rounded-full opacity-55 blur-3xl animate-float-reverse"
-        style={{
-          background: 'radial-gradient(circle, rgba(196,181,253,0.78) 0%, transparent 70%)',
-        }}
-      />
-      <div
-        className="absolute -bottom-28 left-1/3 h-[440px] w-[440px] rounded-full opacity-55 blur-3xl animate-float-slow"
-        style={{
-          background: 'radial-gradient(circle, rgba(253,164,175,0.65) 0%, transparent 70%)',
-        }}
-      />
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-      {/* Twinkling Anime Sparkles */}
-      {[
-        { top: '12%', left: '18%', delay: '0s', size: 10 },
-        { top: '24%', left: '78%', delay: '0.8s', size: 12 },
-        { top: '58%', left: '10%', delay: '1.5s', size: 9 },
-        { top: '72%', left: '86%', delay: '0.4s', size: 11 },
-        { top: '42%', left: '52%', delay: '1.1s', size: 8 },
-        { top: '84%', left: '34%', delay: '1.9s', size: 10 },
-      ].map((sp, i) => (
-        <svg
-          key={i}
-          viewBox="0 0 24 24"
-          className="absolute animate-twinkle"
-          style={{
-            top: sp.top,
-            left: sp.left,
-            width: sp.size,
-            height: sp.size,
-            animationDelay: sp.delay,
-          }}
-        >
-          <path
-            d="M12 0 L14.8 9.2 L24 12 L14.8 14.8 L12 24 L9.2 14.8 L0 12 L9.2 9.2 Z"
-            fill="rgba(255, 255, 255, 0.85)"
-          />
-        </svg>
-      ))}
-    </div>
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let rafId = 0;
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const orbs = [
+      { x: 0.16, y: 0.2, r: 240, vx: 0.00018, vy: 0.00012, color: 'rgba(255, 178, 146, 0.42)' },
+      { x: 0.82, y: 0.28, r: 280, vx: -0.00015, vy: 0.00014, color: 'rgba(255, 198, 176, 0.45)' },
+      { x: 0.48, y: 0.78, r: 260, vx: 0.00014, vy: -0.00016, color: 'rgba(253, 164, 175, 0.32)' },
+      { x: 0.78, y: 0.82, r: 210, vx: -0.00012, vy: -0.00011, color: 'rgba(254, 215, 170, 0.42)' },
+    ];
+
+    let t = 0;
+    const draw = () => {
+      rafId = requestAnimationFrame(draw);
+      t += 0.008;
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Soft drifting peach bokeh orbs
+      for (const orb of orbs) {
+        orb.x += orb.vx;
+        orb.y += orb.vy;
+        if (orb.x < 0.05 || orb.x > 0.95) orb.vx *= -1;
+        if (orb.y < 0.05 || orb.y > 0.95) orb.vy *= -1;
+
+        const cx = orb.x * w;
+        const cy = orb.y * h;
+        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, orb.r);
+        grad.addColorStop(0, orb.color);
+        grad.addColorStop(1, 'rgba(255, 230, 217, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, orb.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Gentle flowing silk wave ribbons
+      for (let r = 0; r < 2; r++) {
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 24) {
+          const y =
+            h * (0.38 + r * 0.28) +
+            Math.sin(x * 0.0035 + t + r * 1.4) * 38 +
+            Math.cos(x * 0.0018 - t * 0.7) * 22;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = r === 0 ? 'rgba(255, 255, 255, 0.45)' : 'rgba(251, 146, 60, 0.16)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    };
+    draw();
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="pointer-events-none fixed inset-0 z-0 w-full h-full"
+    />
   );
 };

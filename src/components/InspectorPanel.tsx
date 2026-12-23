@@ -224,8 +224,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   size="sm"
                   caption={
                     analysis.timingMet
-                      ? 'Yay! Timing is clean! Switch to Signoff for OCV, Jitter & .SDC export ✨'
-                      : 'Uh-oh! Check Setup/Hold above and adjust the peach faders on the left!'
+                      ? 'Timing is clean. Switch to Signoff for OCV, Jitter & .SDC export.'
+                      : 'Check Setup/Hold above and adjust the faders on the left.'
                   }
                 />
               </div>

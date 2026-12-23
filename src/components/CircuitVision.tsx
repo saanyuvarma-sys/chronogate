@@ -417,7 +417,7 @@ export const CircuitVision: React.FC<CircuitVisionProps> = ({
         {metrics.status === 'IDLE' && (
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
             <p className="font-mono text-[11px] font-semibold text-rose-300 uppercase tracking-wider">
-              OPTICAL PROBE STANDBY ✨
+              OPTICAL PROBE STANDBY
             </p>
             <p className="font-mono text-[10px] text-slate-300 mt-1 max-w-md">
               Click <strong className="text-white">CAMERA ON</strong> and show your circuit,{' '}
