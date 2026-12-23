@@ -4,6 +4,7 @@ import * as THREE from 'three';
 interface Hero3DSceneProps {
   faultInjected: boolean;
   onToggleFault?: () => void;
+  fullBackground?: boolean;
 }
 
 function createPastelChipTexture(label: string, sub: string, accent: string): THREE.CanvasTexture {
@@ -44,6 +45,7 @@ function createPastelChipTexture(label: string, sub: string, accent: string): TH
 export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
   faultInjected,
   onToggleFault,
+  fullBackground = false,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const faultRef = useRef(faultInjected);
@@ -121,7 +123,7 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
     const trimGeo = new THREE.EdgesGeometry(baseGeo);
     boardGroup.add(new THREE.LineSegments(trimGeo, new THREE.LineBasicMaterial({ color: 0xa78bfa })));
 
-    // 2. Curved Glossy 3D Signal Cable (inspired by the user's reference image!)
+    // 2. Curved Glossy 3D Peach-Coral Signal Cable
     const curve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(-4.2, 0.25, 1.4),
       new THREE.Vector3(-2.4, 0.9, -1.3),
@@ -131,9 +133,9 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
     ]);
     const cableGeo = new THREE.TubeGeometry(curve, 64, 0.09, 16, false);
     const cableMat = new THREE.MeshPhysicalMaterial({
-      color: 0xc084fc,
-      emissive: 0xa855f7,
-      emissiveIntensity: 0.25,
+      color: 0xff8a65,
+      emissive: 0xf97316,
+      emissiveIntensity: 0.28,
       roughness: 0.2,
       clearcoat: 0.9,
     });
@@ -303,7 +305,7 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
       const pktColor = isFault ? 0xf43f5e : 0x34d399;
       packetMat.color.setHex(pktColor);
       packetMat.emissive.setHex(pktColor);
-      cableMat.color.setHex(isFault ? 0xfb7185 : 0xc084fc);
+      cableMat.color.setHex(isFault ? 0xf43f5e : 0xff8a65);
       u2.haloMat.color.setHex(isFault ? 0xf43f5e : 0x34d399);
       u2.haloMat.emissive.setHex(isFault ? 0xf43f5e : 0x34d399);
       u3.haloMat.color.setHex(isFault ? 0xf43f5e : 0xfb923c);
@@ -336,28 +338,34 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
 
   return (
     <div
-      className="relative w-full h-[270px] sm:h-[360px] lg:h-[420px] rounded-2xl overflow-hidden border border-white/80 shadow-inner"
+      className={
+        fullBackground
+          ? 'relative w-full h-full overflow-hidden'
+          : 'relative w-full h-[270px] sm:h-[360px] lg:h-[420px] rounded-2xl overflow-hidden border border-white/80 shadow-inner'
+      }
       style={{
         background:
-          'linear-gradient(135deg, #e7ddf7 0%, #fde2dc 55%, #ffd5c8 100%)',
+          'linear-gradient(135deg, #fff1e6 0%, #ffd8c4 52%, #ffc0a6 100%)',
       }}
     >
       <div ref={containerRef} className="w-full h-full cursor-grab active:cursor-grabbing touch-none" />
 
-      <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-white/80 border border-rose-200 px-3 py-1 font-mono text-[9.5px] sm:text-[10px] font-bold text-rose-700 uppercase backdrop-blur shadow-sm">
-          ✨ LIVE 3D PASTEL SILICON STAGE • DRAG TO ORBIT
-        </span>
-      </div>
+      {!fullBackground && (
+        <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-white/80 border border-orange-200 px-3 py-1 font-mono text-[9.5px] sm:text-[10px] font-bold text-orange-700 uppercase backdrop-blur shadow-sm">
+            ✨ LIVE 3D PEACH SILICON STAGE • DRAG TO ORBIT
+          </span>
+        </div>
+      )}
 
       {onToggleFault && (
         <button
           type="button"
           onClick={onToggleFault}
-          className={`absolute bottom-3 right-3 rounded-full px-3.5 py-1.5 font-mono text-[10.5px] font-bold uppercase shadow-md transition-all ${
+          className={`absolute bottom-3 right-3 z-20 rounded-full px-3.5 py-1.5 font-mono text-[10.5px] font-bold uppercase shadow-md transition-all ${
             faultInjected
               ? 'bg-rose-500 hover:bg-rose-600 text-white border border-rose-300'
-              : 'bg-white/90 hover:bg-white text-rose-600 border border-rose-200'
+              : 'bg-white/90 hover:bg-white text-orange-600 border border-orange-200'
           }`}
         >
           {faultInjected ? 'FAULT ACTIVE: CLICK TO FIX ✨' : 'INJECT 3D TIMING FAULT'}
