@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #d4d1c9;
+    color: #18181b;
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Warm Brushed Aluminum Desk Surface */
+.silicon-wafer-bg {
+  background-color: #cfccc4;
+  background-image: linear-gradient(180deg, #d8d5cd 0%, #c6c3ba 100%);
+}
+
+/* Physical Braun / Teenage Engineering Anodized Aluminum Module */
+.obsidian-glass {
+  background: linear-gradient(180deg, #f3f2ee 0%, #e7e5df 100%);
+  border: 1px solid #b5b1a8;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.08),
+    0 6px 18px -6px rgba(24, 24, 27, 0.18);
+}
+
+/* Machined Recessed Faceplate Well */
+.obsidian-subpanel {
+  background: #e2dfd8;
+  border: 1px solid #c2beb4;
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+/* Deep Recessed Matte OLED / CRT Screen */
+.oled-well {
+  background: #070a09;
+  border: 1px solid #27272a;
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.92),
+    0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Physical Tactile Keycap */
+.hw-key {
+  background: linear-gradient(180deg, #faf9f6 0%, #eae8e1 100%);
+  border: 1px solid #b8b4aa;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 0 #aba79d;
+  transition: all 0.08s ease;
+}
+
+.hw-key:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #f0eee8 100%);
+}
+
+.hw-key:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.15),
+    0 1px 0 #aba79d;
+}
+
+.hw-key-active {
+  background: linear-gradient(180deg, #27272a 0%, #18181b 100%);
+  border: 1px solid #18181b;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Physical Milled Fader Track & Cap */
+input[type='range'].chrono-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--slider-accent, #0f766e) 0%,
+    var(--slider-accent, #0f766e) var(--slider-pct, 50%),
+    #c6c2b8 var(--slider-pct, 50%),
+    #c6c2b8 100%
+  );
+  border: 1px solid #a8a49a;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
+  outline: none;
+  cursor: ew-resize;
+}
+
+input[type='range'].chrono-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 22px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #3f3f46 0%, #18181b 48%, #27272a 52%, #18181b 100%);
+  border: 1px solid #09090b;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 0.1s ease;
+}
+
+input[type='range'].chrono-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.06);
+}
+
+input[type='range'].chrono-slider::-moz-range-thumb {
+  width: 13px;
+  height: 22px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #3f3f46 0%, #18181b 48%, #27272a 52%, #18181b 100%);
+  border: 1px solid #09090b;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Subtle Hardware Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #dedbd3;
+}
+::-webkit-scrollbar-thumb {
+  background: #b5b1a7;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #969288;
+}
+
+@keyframes pulse-wire {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-wire-flow {
+  animation: pulse-wire 1.1s linear infinite;
+}
+
+.animate-wire-flow-fast {
+  animation: pulse-wire 0.65s linear infinite;
+}
