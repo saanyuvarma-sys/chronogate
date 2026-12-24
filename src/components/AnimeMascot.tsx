@@ -28,8 +28,8 @@ export const AnimeMascot: React.FC<AnimeMascotProps> = ({
               <stop offset="100%" stopColor="#a78bfa" />
             </linearGradient>
             <linearGradient id="peachHoodie" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#fda4af" />
-              <stop offset="100%" stopColor="#fb923c" />
+              <stop offset="0%" stopColor="#f472b6" />
+              <stop offset="100%" stopColor="#a855f7" />
             </linearGradient>
           </defs>
 
@@ -38,7 +38,7 @@ export const AnimeMascot: React.FC<AnimeMascotProps> = ({
             cx="50"
             cy="52"
             r="44"
-            fill={isAlert ? 'rgba(251, 113, 133, 0.18)' : 'rgba(255, 200, 178, 0.35)'}
+            fill={isAlert ? 'rgba(251, 113, 133, 0.2)' : 'rgba(192, 132, 252, 0.26)'}
           />
 
           {/* Cute Hoodie Shoulders */}
@@ -104,7 +104,7 @@ export const AnimeMascot: React.FC<AnimeMascotProps> = ({
             width="10"
             height="7"
             rx="2"
-            fill="#fb923c"
+            fill="#ec4899"
             stroke="#fff"
             strokeWidth="1.2"
           />
@@ -117,13 +117,13 @@ export const AnimeMascot: React.FC<AnimeMascotProps> = ({
             strokeWidth="3.5"
             strokeLinecap="round"
           />
-          <rect x="17" y="42" width="8" height="15" rx="4" fill="#fb7185" stroke="#fff" strokeWidth="1.5" />
-          <rect x="75" y="42" width="8" height="15" rx="4" fill="#fb7185" stroke="#fff" strokeWidth="1.5" />
+          <rect x="17" y="42" width="8" height="15" rx="4" fill="#c084fc" stroke="#fff" strokeWidth="1.5" />
+          <rect x="75" y="42" width="8" height="15" rx="4" fill="#c084fc" stroke="#fff" strokeWidth="1.5" />
         </svg>
       </div>
 
       {caption && (
-        <div className="rounded-2xl rounded-tl-sm bg-white/90 border border-orange-200/80 px-3.5 py-2 shadow-sm text-xs font-medium text-[#4a2e20] max-w-[240px] leading-snug">
+        <div className="rounded-2xl rounded-tl-sm bg-white/90 border border-purple-200/80 px-3.5 py-2 shadow-sm text-xs font-medium text-[#3b265e] max-w-[240px] leading-snug">
           {caption}
         </div>
       )}

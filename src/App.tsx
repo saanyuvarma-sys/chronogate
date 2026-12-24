@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Camera, Cpu, Flame, HelpCircle, Layers, RotateCcw, Timer, Trophy, X } from 'lucide-react';
 import { HeaderBar } from './components/HeaderBar';
 import { ParameterConsole } from './components/ParameterConsole';
@@ -158,10 +158,10 @@ export function App() {
     setParams({ ...preset.params });
   };
 
-  const handleParamChange = (patch: Partial<TimingParams>) => {
+  const handleParamChange = useCallback((patch: Partial<TimingParams>) => {
     setActiveScenario(null);
     setParams((prev) => ({ ...prev, ...patch }));
-  };
+  }, []);
 
   const currentWave = GAME_WAVES[waveIdx];
 
@@ -191,7 +191,7 @@ export function App() {
   }
 
   return (
-    <div className="silicon-wafer-bg relative min-h-screen w-full overflow-x-hidden text-slate-800">
+    <div className="silicon-wafer-bg relative min-h-screen w-full overflow-x-hidden text-[#2d1f47]">
       <AnimatedBackdrop />
       <div className="relative z-10 w-full px-3 sm:px-5 py-3.5">
         <HeaderBar
@@ -210,10 +210,10 @@ export function App() {
 
         {/* Timing Blitz Arcade HUD Banner */}
         {gameActive && (
-          <div className="oled-well rounded-2xl px-4 sm:px-5 py-3.5 mb-4 space-y-2.5 border border-rose-400/50">
+          <div className="oled-well rounded-2xl px-4 sm:px-5 py-3.5 mb-4 space-y-2.5 border border-purple-400/50">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <span className="rounded-full bg-gradient-to-r from-orange-400 to-rose-500 px-3 py-0.5 font-mono text-[10.5px] font-bold text-white uppercase shrink-0">
+                <span className="rounded-full bg-gradient-to-r from-purple-500 to-pink-500 px-3 py-0.5 font-mono text-[10.5px] font-bold text-white uppercase shrink-0">
                   {gameWon ? 'All 4 Waves Cleared' : `${currentWave.title} (${waveIdx + 1}/4)`}
                 </span>
                 <span className="font-mono text-xs text-slate-100 truncate">
@@ -295,7 +295,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => setShowHowToPlay(false)}
-                  className="rounded-full bg-gradient-to-r from-orange-400 to-rose-500 hover:from-orange-500 hover:to-rose-600 px-5 py-2 font-mono text-xs font-bold text-white uppercase shadow"
+                  className="rounded-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 px-5 py-2 font-mono text-xs font-bold text-white uppercase shadow"
                 >
                   Start Wave
                 </button>
@@ -333,10 +333,10 @@ export function App() {
 
           <section className="flex flex-col gap-4 min-w-0 h-full">
             <div className="obsidian-glass rounded-2xl p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-orange-200/70">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-purple-200/70">
                 <div className="flex items-center gap-2">
-                  <Cpu className="h-4 w-4 text-orange-500" />
-                  <h2 className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#2e1a12] uppercase">
+                  <Cpu className="h-4 w-4 text-purple-500" />
+                  <h2 className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#2d1f47] uppercase">
                     Hardware Stage &amp; Optical Probe
                   </h2>
                 </div>
@@ -346,7 +346,7 @@ export function App() {
                     type="button"
                     onClick={() => setCenterBayTab('pcb')}
                     className={`flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase transition-all ${
-                      centerBayTab === 'pcb' ? 'hw-key-active' : 'text-[#5c3d2e] hover:text-[#2e1a12]'
+                      centerBayTab === 'pcb' ? 'hw-key-active' : 'text-[#5c497a] hover:text-[#2d1f47]'
                     }`}
                   >
                     <Layers className="h-3 w-3" />
@@ -356,7 +356,7 @@ export function App() {
                     type="button"
                     onClick={() => setCenterBayTab('probe')}
                     className={`flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase transition-all ${
-                      centerBayTab === 'probe' ? 'hw-key-active' : 'text-[#5c3d2e] hover:text-[#2e1a12]'
+                      centerBayTab === 'probe' ? 'hw-key-active' : 'text-[#5c497a] hover:text-[#2d1f47]'
                     }`}
                   >
                     <Camera className="h-3 w-3" />
@@ -396,13 +396,13 @@ export function App() {
         </main>
 
         {/* Compact Studio Footer */}
-        <footer className="obsidian-glass rounded-2xl px-5 py-3 mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] text-[#6e4b3a]">
+        <footer className="obsidian-glass rounded-2xl px-5 py-3 mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] text-[#5c497a]">
           <span>ChronoGate — Interactive STA &amp; CDC Studio by Saanyu Varma</span>
           <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={() => setPageView('landing')}
-              className="hover:text-orange-600 transition-colors uppercase font-semibold"
+              className="hover:text-purple-600 transition-colors uppercase font-semibold"
             >
               Main Page
             </button>
@@ -410,7 +410,7 @@ export function App() {
               href="https://github.com/saanyuvarma-sys/chronogate"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-rose-600 transition-colors uppercase font-semibold"
+              className="hover:text-pink-600 transition-colors uppercase font-semibold"
             >
               GitHub
             </a>

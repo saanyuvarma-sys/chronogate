@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * Smooth 60fps Canvas pastel peach bokeh & flowing silk ribbon background.
+ * Smooth 60fps Canvas blush-pink, orchid & pastel-lavender bokeh + silk ribbons.
  */
 export const AnimatedBackdrop: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -21,10 +21,10 @@ export const AnimatedBackdrop: React.FC = () => {
     window.addEventListener('resize', resize);
 
     const orbs = [
-      { x: 0.16, y: 0.2, r: 240, vx: 0.00018, vy: 0.00012, color: 'rgba(255, 178, 146, 0.42)' },
-      { x: 0.82, y: 0.28, r: 280, vx: -0.00015, vy: 0.00014, color: 'rgba(255, 198, 176, 0.45)' },
-      { x: 0.48, y: 0.78, r: 260, vx: 0.00014, vy: -0.00016, color: 'rgba(253, 164, 175, 0.32)' },
-      { x: 0.78, y: 0.82, r: 210, vx: -0.00012, vy: -0.00011, color: 'rgba(254, 215, 170, 0.42)' },
+      { x: 0.16, y: 0.2, r: 260, vx: 0.00018, vy: 0.00012, color: 'rgba(249, 168, 212, 0.36)' },
+      { x: 0.82, y: 0.28, r: 300, vx: -0.00015, vy: 0.00014, color: 'rgba(196, 181, 253, 0.42)' },
+      { x: 0.48, y: 0.78, r: 270, vx: 0.00014, vy: -0.00016, color: 'rgba(216, 180, 254, 0.4)' },
+      { x: 0.78, y: 0.82, r: 220, vx: -0.00012, vy: -0.00011, color: 'rgba(255, 224, 245, 0.48)' },
     ];
 
     let t = 0;
@@ -35,7 +35,6 @@ export const AnimatedBackdrop: React.FC = () => {
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      // Soft drifting peach bokeh orbs
       for (const orb of orbs) {
         orb.x += orb.vx;
         orb.y += orb.vy;
@@ -46,25 +45,24 @@ export const AnimatedBackdrop: React.FC = () => {
         const cy = orb.y * h;
         const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, orb.r);
         grad.addColorStop(0, orb.color);
-        grad.addColorStop(1, 'rgba(255, 230, 217, 0)');
+        grad.addColorStop(1, 'rgba(217, 184, 252, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(cx, cy, orb.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Gentle flowing silk wave ribbons
       for (let r = 0; r < 2; r++) {
         ctx.beginPath();
         for (let x = 0; x <= w; x += 24) {
           const y =
             h * (0.38 + r * 0.28) +
-            Math.sin(x * 0.0035 + t + r * 1.4) * 38 +
-            Math.cos(x * 0.0018 - t * 0.7) * 22;
+            Math.sin(x * 0.0035 + t + r * 1.4) * 36 +
+            Math.cos(x * 0.0018 - t * 0.7) * 20;
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = r === 0 ? 'rgba(255, 255, 255, 0.45)' : 'rgba(251, 146, 60, 0.16)';
+        ctx.strokeStyle = r === 0 ? 'rgba(255, 255, 255, 0.52)' : 'rgba(168, 85, 247, 0.16)';
         ctx.lineWidth = 2;
         ctx.stroke();
       }

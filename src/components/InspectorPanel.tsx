@@ -71,7 +71,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             type="button"
             onClick={() => setTab('timing')}
             className={`flex items-center justify-center gap-1.5 rounded-full py-1.5 font-mono text-[10.5px] font-bold uppercase transition-all ${
-              tab === 'timing' ? 'hw-key-active' : 'text-[#5c3d2e] hover:text-[#2e1a12]'
+              tab === 'timing' ? 'hw-key-active' : 'text-[#5c497a] hover:text-[#2d1f47]'
             }`}
           >
             <Gauge className="h-3.5 w-3.5" />
@@ -81,7 +81,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             type="button"
             onClick={() => setTab('sdc')}
             className={`flex items-center justify-center gap-1.5 rounded-full py-1.5 font-mono text-[10.5px] font-bold uppercase transition-all ${
-              tab === 'sdc' ? 'hw-key-active' : 'text-[#5c3d2e] hover:text-[#2e1a12]'
+              tab === 'sdc' ? 'hw-key-active' : 'text-[#5c497a] hover:text-[#2d1f47]'
             }`}
           >
             <FileCode2 className="h-3.5 w-3.5" />
@@ -91,7 +91,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             type="button"
             onClick={() => setTab('challenges')}
             className={`flex items-center justify-center gap-1.5 rounded-full py-1.5 font-mono text-[10.5px] font-bold uppercase transition-all ${
-              tab === 'challenges' ? 'hw-key-active' : 'text-[#5c3d2e] hover:text-[#2e1a12]'
+              tab === 'challenges' ? 'hw-key-active' : 'text-[#5c497a] hover:text-[#2d1f47]'
             }`}
           >
             <Award className="h-3.5 w-3.5" />
@@ -105,7 +105,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             {/* Setup Slack Card */}
             <div className="obsidian-subpanel rounded-xl p-3.5">
               <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[10.5px] font-bold tracking-[0.08em] text-[#3b2318] uppercase">
+                <span className="font-mono text-[10.5px] font-bold tracking-[0.08em] text-[#2d1f47] uppercase">
                   Setup Slack (Max)
                 </span>
                 <span
@@ -119,7 +119,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               </div>
 
               {mode === 'student' ? (
-                <p className="text-[11.5px] text-[#5c3d2e] leading-relaxed">
+                <p className="text-[11.5px] text-[#5c497a] leading-relaxed">
                   {analysis.setupMet
                     ? 'Data arrives cleanly before the capture clock edge minus setup time.'
                     : 'Data arrives too late. Lower T_comb, increase T_clk, or use Multi-Cycle Path.'}
@@ -141,7 +141,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             {/* Hold Slack Card */}
             <div className="obsidian-subpanel rounded-xl p-3.5">
               <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[10.5px] font-bold tracking-[0.08em] text-[#3b2318] uppercase">
+                <span className="font-mono text-[10.5px] font-bold tracking-[0.08em] text-[#2d1f47] uppercase">
                   Hold Slack (Min)
                 </span>
                 <span
@@ -155,7 +155,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               </div>
 
               {mode === 'student' ? (
-                <p className="text-[11.5px] text-[#5c3d2e] leading-relaxed">
+                <p className="text-[11.5px] text-[#5c497a] leading-relaxed">
                   {analysis.holdMet
                     ? 'New data holds steady long enough after the clock edge.'
                     : 'Hold race condition. New data overwrites FF too fast. Increase T_comb or reduce +T_skew.'}
@@ -177,7 +177,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             {/* CDC & MTBF Meter */}
             <div className="obsidian-subpanel rounded-xl p-3.5">
               <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[10.5px] font-bold tracking-[0.08em] text-[#3b2318] uppercase">
+                <span className="font-mono text-[10.5px] font-bold tracking-[0.08em] text-[#2d1f47] uppercase">
                   CDC MTBF Meter
                 </span>
                 <span
@@ -231,14 +231,14 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         {tab === 'sdc' && (
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[10.5px] font-bold text-[#3b2318] uppercase tracking-[0.08em]">
+              <span className="font-mono text-[10.5px] font-bold text-[#2d1f47] uppercase tracking-[0.08em]">
                 Synopsys .SDC Output
               </span>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={handleCopySdc}
-                  className="hw-key inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-[10px] font-bold text-[#3b2318]"
+                  className="hw-key inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-[10px] font-bold text-[#2d1f47]"
                 >
                   {copied ? (
                     <Check className="h-3 w-3 text-emerald-600" />
@@ -250,7 +250,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <button
                   type="button"
                   onClick={handleDownloadSdc}
-                  className="hw-key inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-[10px] font-bold text-orange-700"
+                  className="hw-key inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-[10px] font-bold text-purple-700"
                 >
                   <Download className="h-3 w-3" />
                   <span>Save .SDC</span>
@@ -274,7 +274,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <div
                   key={ch.id}
                   className={`obsidian-subpanel rounded-xl p-3 space-y-2 border ${
-                    passed ? 'border-emerald-400/70 bg-emerald-50/70' : 'border-orange-200/70'
+                    passed ? 'border-emerald-400/70 bg-emerald-50/70' : 'border-purple-200/70'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -283,11 +283,11 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                         {passed ? (
                           <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                         ) : (
-                          <AlertTriangle className="h-3.5 w-3.5 text-orange-500 shrink-0" />
+                          <AlertTriangle className="h-3.5 w-3.5 text-purple-500 shrink-0" />
                         )}
-                        <h3 className="text-xs font-bold text-[#2e1a12]">{ch.title}</h3>
+                        <h3 className="text-xs font-bold text-[#2d1f47]">{ch.title}</h3>
                       </div>
-                      <span className="inline-block mt-1 font-mono text-[9.5px] text-[#7c5643] uppercase">
+                      <span className="inline-block mt-1 font-mono text-[9.5px] text-[#725b96] uppercase">
                         {ch.difficulty}
                       </span>
                     </div>
@@ -295,15 +295,15 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectScenario(ch.scenarioId)}
-                      className="hw-key inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 font-mono text-[10px] font-bold text-rose-600 uppercase"
+                      className="hw-key inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 font-mono text-[10px] font-bold text-pink-600 uppercase"
                     >
                       <Play className="h-3 w-3" />
                       <span>Load</span>
                     </button>
                   </div>
 
-                  <p className="text-[11px] text-[#5c3d2e] leading-relaxed">{ch.objective}</p>
-                  <div className="font-mono text-[10px] text-[#6e4b3a] flex items-center gap-1.5">
+                  <p className="text-[11px] text-[#5c497a] leading-relaxed">{ch.objective}</p>
+                  <div className="font-mono text-[10px] text-[#725b96] flex items-center gap-1.5">
                     <ShieldCheck className="h-3 w-3 text-emerald-600 shrink-0" />
                     <span>{ch.criteriaText}</span>
                   </div>
@@ -312,7 +312,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                     <button
                       type="button"
                       onClick={() => setOpenHintId(showHint ? null : ch.id)}
-                      className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-orange-600 hover:text-orange-800 uppercase"
+                      className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-purple-600 hover:text-purple-800 uppercase"
                     >
                       <HelpCircle className="h-3 w-3" />
                       <span>{showHint ? 'Hide Hint' : 'Show Hint'}</span>

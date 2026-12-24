@@ -207,10 +207,10 @@ export const SvgOscilloscope: React.FC<SvgOscilloscopeProps> = ({
 
   return (
     <div className="obsidian-glass rounded-2xl p-4 relative flex-1 flex flex-col">
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-orange-200/70">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-purple-200/70">
         <div className="flex items-center gap-2">
-          <Activity className="h-4 w-4 text-orange-500" />
-          <h2 className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#2e1a12] uppercase">
+          <Activity className="h-4 w-4 text-purple-500" />
+          <h2 className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#2d1f47] uppercase">
             4-Ch Mixed-Signal Oscilloscope
           </h2>
         </div>
@@ -220,7 +220,7 @@ export const SvgOscilloscope: React.FC<SvgOscilloscopeProps> = ({
             type="button"
             onClick={() => setShowSlackCursors((s) => !s)}
             className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-bold transition-all ${
-              showSlackCursors ? 'hw-key-active' : 'hw-key text-[#3b2318]'
+              showSlackCursors ? 'hw-key-active' : 'hw-key text-[#2d1f47]'
             }`}
           >
             <Ruler className="h-3 w-3" />
@@ -230,14 +230,14 @@ export const SvgOscilloscope: React.FC<SvgOscilloscopeProps> = ({
             type="button"
             onClick={() => setZoom2x((z) => !z)}
             className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-bold transition-all ${
-              zoom2x ? 'hw-key-active' : 'hw-key text-[#3b2318]'
+              zoom2x ? 'hw-key-active' : 'hw-key text-[#2d1f47]'
             }`}
           >
             <ZoomIn className="h-3 w-3" />
             <span>{zoom2x ? '2× Zoom' : '1× Full'}</span>
           </button>
-          <span className="text-[#6e4b3a] hidden sm:inline">
-            TB: <strong className="text-[#2e1a12]">{tickStep}.0 ns/div</strong>
+          <span className="text-[#5c497a] hidden sm:inline">
+            TB: <strong className="text-[#2d1f47]">{tickStep}.0 ns/div</strong>
           </span>
         </div>
       </div>

@@ -44,36 +44,36 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
             <svg viewBox="0 0 40 40" className="h-6 w-6" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
                 d="M9 8 H20 C27.5 8 32 13 32 20 C32 27 27.5 32 20 32 H9 Z"
-                stroke="#fda4af"
+                stroke="#f0abfc"
                 strokeWidth="2.2"
                 strokeLinejoin="round"
-                fill="rgba(253, 164, 175, 0.16)"
+                fill="rgba(240, 171, 252, 0.16)"
               />
               <path
                 d="M9 24 L13.5 27 L9 30"
-                stroke="#fda4af"
+                stroke="#f0abfc"
                 strokeWidth="1.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
               <path
                 d="M4 20 H13 L16.5 13 L21 26 L24.5 17 L27.5 20 H36"
-                stroke="#fb923c"
+                stroke="#c084fc"
                 strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
-              <circle cx="24.5" cy="17" r="1.6" fill="#fed7aa" />
+              <circle cx="24.5" cy="17" r="1.6" fill="#fae8ff" />
             </svg>
           </div>
 
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h1 className="text-base sm:text-lg font-extrabold tracking-tight text-[#2e1a12] group-hover:text-orange-600 transition-colors leading-tight">
+              <h1 className="text-base sm:text-lg font-extrabold tracking-tight text-[#2d1f47] group-hover:text-purple-600 transition-colors leading-tight">
                 ChronoGate
               </h1>
             </div>
-            <p className="font-mono text-[10px] tracking-wider text-[#7c5643] truncate uppercase">
+            <p className="font-mono text-[10px] tracking-wider text-[#725b96] truncate uppercase">
               Interactive STA &amp; CDC Studio
             </p>
           </div>
@@ -84,10 +84,10 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
           <button
             type="button"
             onClick={onGoHome}
-            className="hw-key flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[10.5px] font-bold text-[#3b2318] uppercase"
+            className="hw-key flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[10.5px] font-bold text-[#2d1f47] uppercase"
             title="Back to Main Page"
           >
-            <Home className="h-3.5 w-3.5 text-orange-500" />
+            <Home className="h-3.5 w-3.5 text-purple-500" />
             <span>Home</span>
           </button>
 
@@ -95,7 +95,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
             type="button"
             onClick={onTogglePlay}
             className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[10.5px] font-bold uppercase transition-all ${
-              isPlaying ? 'hw-key-active' : 'hw-key text-[#3b2318]'
+              isPlaying ? 'hw-key-active' : 'hw-key text-[#2d1f47]'
             }`}
           >
             {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5 text-emerald-600" />}
@@ -107,8 +107,8 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
             onClick={onToggleGame}
             className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[10.5px] font-bold uppercase transition-all ${
               gameActive
-                ? 'bg-gradient-to-r from-rose-500 to-orange-500 text-white border border-rose-400 shadow-md'
-                : 'hw-key text-rose-600'
+                ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white border border-purple-300 shadow-md'
+                : 'hw-key text-pink-600'
             }`}
           >
             {gameActive ? <Trophy className="h-3.5 w-3.5" /> : <Gamepad2 className="h-3.5 w-3.5" />}
@@ -120,7 +120,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               type="button"
               onClick={() => onModeChange('student')}
               className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase transition-all ${
-                mode === 'student' ? 'hw-key-active' : 'text-[#5c3d2e] hover:text-[#2e1a12]'
+                mode === 'student' ? 'hw-key-active' : 'text-[#5c497a] hover:text-[#2d1f47]'
               }`}
             >
               <GraduationCap className="h-3.5 w-3.5" />
@@ -130,7 +130,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               type="button"
               onClick={() => onModeChange('senior')}
               className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase transition-all ${
-                mode === 'senior' ? 'hw-key-active' : 'text-[#5c3d2e] hover:text-[#2e1a12]'
+                mode === 'senior' ? 'hw-key-active' : 'text-[#5c497a] hover:text-[#2d1f47]'
               }`}
             >
               <Cpu className="h-3.5 w-3.5" />
@@ -159,7 +159,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
       </div>
 
       {/* Quick-Load Preset Strip */}
-      <div className="mt-3 pt-2.5 border-t border-orange-200/70 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+      <div className="mt-3 pt-2.5 border-t border-purple-200/70 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
         {SCENARIO_PRESETS.map((preset) => {
           const isActive = activeScenario === preset.id;
           const isFailPreset =
@@ -174,7 +174,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               onClick={() => onSelectScenario(preset.id)}
               title={preset.description}
               className={`flex items-center justify-between gap-2 rounded-full px-3 py-1.5 text-left text-[11px] font-bold transition-all ${
-                isActive ? 'hw-key-active' : 'hw-key text-[#3b2318]'
+                isActive ? 'hw-key-active' : 'hw-key text-[#2d1f47]'
               }`}
             >
               <span className="truncate">{preset.label}</span>

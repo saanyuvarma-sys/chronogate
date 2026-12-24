@@ -14,8 +14,8 @@ function createPastelChipTexture(label: string, sub: string, accent: string): TH
   const ctx = canvas.getContext('2d')!;
 
   const grad = ctx.createLinearGradient(0, 0, 512, 512);
-  grad.addColorStop(0, '#fff7f5');
-  grad.addColorStop(1, '#f3e8ff');
+  grad.addColorStop(0, '#fdf4ff');
+  grad.addColorStop(1, '#ede9fe');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 512, 512);
 
@@ -80,31 +80,31 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
     renderer.toneMappingExposure = 1.1;
     container.appendChild(renderer.domElement);
 
-    // Dreamy Pastel Studio Lighting
-    const hemi = new THREE.HemisphereLight(0xfff5f0, 0xd8b4fe, 1.3);
+    // Dreamy Blush-Lavender-Violet Studio Lighting
+    const hemi = new THREE.HemisphereLight(0xfdf2f8, 0xb99cfc, 1.35);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.7);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.75);
     keyLight.position.set(5, 10, 6);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
     scene.add(keyLight);
 
-    const peachLight = new THREE.PointLight(0xffb5a7, 2.2, 16);
-    peachLight.position.set(-4, 3, 4);
-    scene.add(peachLight);
+    const blushLight = new THREE.PointLight(0xf9a8d4, 2.2, 16);
+    blushLight.position.set(-4, 3, 4);
+    scene.add(blushLight);
 
-    const lavenderLight = new THREE.PointLight(0xc4b5fd, 2.2, 16);
-    lavenderLight.position.set(4, 3, -3);
-    scene.add(lavenderLight);
+    const violetLight = new THREE.PointLight(0xa78bfa, 2.4, 16);
+    violetLight.position.set(4, 3, -3);
+    scene.add(violetLight);
 
     const boardGroup = new THREE.Group();
     scene.add(boardGroup);
 
-    // 1. Rich Warm Peach-Apricot Glass Base Platform
+    // 1. Silky Orchid-Lavender Glass Base Platform
     const baseGeo = new THREE.BoxGeometry(10.2, 0.28, 5.0);
     const baseMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffcbb3,
+      color: 0xe9d5ff,
       roughness: 0.22,
       metalness: 0.08,
       clearcoat: 0.85,
@@ -115,14 +115,14 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
     boardGroup.add(baseMesh);
 
     const trimMat = new THREE.MeshStandardMaterial({
-      color: 0xfb923c,
+      color: 0xa855f7,
       roughness: 0.25,
       metalness: 0.45,
     });
     const trimGeo = new THREE.EdgesGeometry(baseGeo);
-    boardGroup.add(new THREE.LineSegments(trimGeo, new THREE.LineBasicMaterial({ color: 0xf97316 })));
+    boardGroup.add(new THREE.LineSegments(trimGeo, new THREE.LineBasicMaterial({ color: 0x9333ea })));
 
-    // 2. Curved Glossy 3D Peach-Coral Signal Cable
+    // 2. Curved Glossy 3D Orchid-Violet Signal Cable
     const curve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(-4.2, 0.25, 1.4),
       new THREE.Vector3(-2.4, 0.9, -1.3),
@@ -132,9 +132,9 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
     ]);
     const cableGeo = new THREE.TubeGeometry(curve, 64, 0.09, 16, false);
     const cableMat = new THREE.MeshPhysicalMaterial({
-      color: 0xff8a65,
-      emissive: 0xf97316,
-      emissiveIntensity: 0.28,
+      color: 0xc084fc,
+      emissive: 0xa855f7,
+      emissiveIntensity: 0.3,
       roughness: 0.2,
       clearcoat: 0.9,
     });
@@ -144,9 +144,9 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
 
     // 3. Three Glossy Pastel 3D Silicon Chips
     const goldPinMat = new THREE.MeshStandardMaterial({
-      color: 0xfdba74,
-      roughness: 0.25,
-      metalness: 0.75,
+      color: 0xd8b4fe,
+      roughness: 0.22,
+      metalness: 0.78,
     });
 
     function createPastelChip(
@@ -211,9 +211,9 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
       return { chip, haloMat };
     }
 
-    const u1 = createPastelChip(-3.1, 0, 1.5, 1.5, 0.36, 'LAUNCH', 'CLK_L', '#8b5cf6', 0xa78bfa);
+    const u1 = createPastelChip(-3.1, 0, 1.5, 1.5, 0.36, 'LAUNCH', 'CLK_L', '#9333ea', 0xa855f7);
     const u2 = createPastelChip(0, 0, 1.95, 1.7, 0.42, 'LOGIC', '4.2 ns', '#10b981', 0x34d399);
-    const u3 = createPastelChip(3.1, 0, 1.5, 1.5, 0.36, 'CAPTURE', 'CLK_C', '#f97316', 0xfb923c);
+    const u3 = createPastelChip(3.1, 0, 1.5, 1.5, 0.36, 'CAPTURE', 'CLK_C', '#ec4899', 0xf472b6);
 
     // Floating Pastel Orbs & Corner Standoffs
     [
@@ -306,11 +306,11 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
       const pktColor = isFault ? 0xf43f5e : 0x34d399;
       packetMat.color.setHex(pktColor);
       packetMat.emissive.setHex(pktColor);
-      cableMat.color.setHex(isFault ? 0xf43f5e : 0xff8a65);
+      cableMat.color.setHex(isFault ? 0xf43f5e : 0xc084fc);
       u2.haloMat.color.setHex(isFault ? 0xf43f5e : 0x34d399);
       u2.haloMat.emissive.setHex(isFault ? 0xf43f5e : 0x34d399);
-      u3.haloMat.color.setHex(isFault ? 0xf43f5e : 0xfb923c);
-      u3.haloMat.emissive.setHex(isFault ? 0xf43f5e : 0xfb923c);
+      u3.haloMat.color.setHex(isFault ? 0xf43f5e : 0xf472b6);
+      u3.haloMat.emissive.setHex(isFault ? 0xf43f5e : 0xf472b6);
       u1.haloMat.emissiveIntensity = 0.5 + Math.sin(t * 3.5) * 0.18;
 
       packets.forEach((pkt, idx) => {
@@ -346,14 +346,14 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
       }
       style={{
         background:
-          'linear-gradient(135deg, #fff1e6 0%, #ffd8c4 52%, #ffc0a6 100%)',
+          'linear-gradient(180deg, #fdeaf5 0%, #f3d8f7 38%, #d9b8fc 72%, #b99cfc 100%)',
       }}
     >
       <div ref={containerRef} className="w-full h-full cursor-grab active:cursor-grabbing touch-none" />
 
       {!fullBackground && (
         <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-white/85 border border-orange-200 px-3 py-1 font-mono text-[9.5px] sm:text-[10px] font-bold text-orange-700 uppercase backdrop-blur shadow-sm">
+          <span className="rounded-full bg-white/85 border border-purple-200 px-3 py-1 font-mono text-[9.5px] sm:text-[10px] font-bold text-purple-700 uppercase backdrop-blur shadow-sm">
             LIVE 3D SILICON STAGE • DRAG TO ORBIT
           </span>
         </div>
@@ -366,7 +366,7 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({
           className={`absolute bottom-3 right-3 z-20 rounded-full px-3.5 py-1.5 font-mono text-[10.5px] font-bold uppercase shadow-md transition-all ${
             faultInjected
               ? 'bg-rose-500 hover:bg-rose-600 text-white border border-rose-300'
-              : 'bg-white/90 hover:bg-white text-orange-600 border border-orange-200'
+              : 'bg-white/90 hover:bg-white text-purple-700 border border-purple-200'
           }`}
         >
           {faultInjected ? 'FAULT ACTIVE: CLICK TO FIX' : 'INJECT 3D TIMING FAULT'}
