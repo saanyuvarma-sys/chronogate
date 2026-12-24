@@ -1,5 +1,18 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Camera, Cpu, Flame, HelpCircle, Layers, RotateCcw, Timer, Trophy, X } from 'lucide-react';
+import {
+  Award,
+  Camera,
+  Cpu,
+  Flame,
+  Heart,
+  HelpCircle,
+  Layers,
+  RotateCcw,
+  Stamp,
+  Timer,
+  Trophy,
+  X,
+} from 'lucide-react';
 import { HeaderBar } from './components/HeaderBar';
 import { ParameterConsole } from './components/ParameterConsole';
 import { RtlSchematic } from './components/RtlSchematic';
@@ -8,59 +21,86 @@ import { InspectorPanel } from './components/InspectorPanel';
 import { CircuitVision } from './components/CircuitVision';
 import { LandingPage } from './components/LandingPage';
 import { AnimatedBackdrop } from './components/AnimatedBackdrop';
+import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { analyzeTiming, SCENARIO_PRESETS } from './engine/timingEngine';
 import { ScenarioId, StudioMode, TimingParams } from './types/timing';
 
-const GAME_WAVES: {
+interface StampCard {
+  id: string;
+  stampNo: string;
   title: string;
   scenarioId: ScenarioId;
   brief: string;
+  foldHint: string;
+  timeBudget: number;
   check: (p: TimingParams, met: boolean, mtbfSafe: boolean) => boolean;
-}[] = [
+}
+
+const STAMP_DECK: StampCard[] = [
   {
-    title: 'WAVE 1: OVERCLOCK SETUP',
+    id: 'overclock',
+    stampNo: 'CARD 01',
+    title: 'Overclock Dispatch',
     scenarioId: 'setup_fail',
-    brief: 'Eliminate the Setup Violation! Lower T_comb or increase T_clk until TIMING MET.',
+    brief: 'Signal misses the capture deadline. Lower T_comb or raise T_clk until TIMING MET.',
+    foldHint: 'Setup path too slow — pull Comb. Logic LEFT or stretch Clock Period RIGHT.',
+    timeBudget: 30,
     check: (_p, met) => met,
   },
   {
-    title: 'WAVE 2: HOLD RACE CONDITION',
+    id: 'hold_fold',
+    stampNo: 'CARD 02',
+    title: 'Hold Race Fold',
     scenarioId: 'hold_fail',
-    brief: 'Fix the Fast-Path Hold Fail! Increase T_comb or reduce positive T_skew.',
+    brief: 'Data arrives too early and overwrites the FF. Raise T_comb or trim positive T_skew.',
+    foldHint: 'Hold violation — slide Comb. Logic RIGHT or pull Clock Skew LEFT.',
+    timeBudget: 30,
     check: (_p, met) => met,
   },
   {
-    title: 'WAVE 3: ASYNC CDC STORM',
+    id: 'cdc_bridge',
+    stampNo: 'CARD 03',
+    title: 'CDC Bridge Crossing',
     scenarioId: 'async_cdc',
-    brief: 'Switch Capture Stage to 2-FF CDC (or TOGGLE) and reach MTBF ≥ 100 yrs!',
+    brief: 'Cross two async clock domains safely. Use 2-FF CDC (or Toggle) with MTBF ≥ 100 yrs.',
+    foldHint: 'Click 2-FF CDC under Capture Stage to resolve metastability across domains.',
+    timeBudget: 35,
     check: (p, met, mtbfSafe) => p.topology !== 'single_ff' && met && mtbfSafe,
   },
   {
-    title: 'WAVE 4: SLOW DATAPATH (MCP)',
+    id: 'press_mcp',
+    stampNo: 'CARD 04',
+    title: 'Fast-Clock Press',
     scenarioId: 'setup_fail',
-    brief: 'Close timing while keeping Clock Period ≤ 5.0 ns!',
+    brief: 'Close timing while holding Clock Period ≤ 5.0 ns (≥ 200 MHz target)!',
+    foldHint: 'Keep T_clk ≤ 5.0 ns and reduce T_comb (or switch to Signoff mode for MCP=2).',
+    timeBudget: 35,
     check: (p, met) => p.tClk <= 5.0 && met,
   },
 ];
 
 export function App() {
   const [pageView, setPageView] = useState<'landing' | 'studio'>('landing');
+  useSmoothScroll(pageView);
   const [mode, setMode] = useState<StudioMode>('student');
   const [activeScenario, setActiveScenario] = useState<ScenarioId | null>('nominal');
   const [params, setParams] = useState<TimingParams>(SCENARIO_PRESETS[0].params);
   const [centerBayTab, setCenterBayTab] = useState<'pcb' | 'probe'>('pcb');
 
-  // Live animation loop (60fps phase 0..1)
+  // Live animation loop
   const [isPlaying, setIsPlaying] = useState(true);
   const [simPhase, setSimPhase] = useState(0);
 
-  // Timing Blitz Game Mode state
+  // Clockmaker's Origami — Signal Stamp Blitz state
   const [gameActive, setGameActive] = useState(false);
   const [showHowToPlay, setShowHowToPlay] = useState(true);
+  const [showFoldHint, setShowFoldHint] = useState(false);
   const [gameWon, setGameWon] = useState(false);
   const [waveIdx, setWaveIdx] = useState(0);
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(1);
+  const [integrity, setIntegrity] = useState(3);
+  const [sealsEarned, setSealsEarned] = useState<number[]>([]);
   const [timeLeft, setTimeLeft] = useState(30);
   const [lockProgress, setLockProgress] = useState(0);
   const [waveBanner, setWaveBanner] = useState<string | null>(null);
@@ -82,17 +122,28 @@ export function App() {
   }, [isPlaying]);
 
   const loadWave = (idx: number) => {
-    if (idx >= GAME_WAVES.length) {
+    if (idx >= STAMP_DECK.length) {
       setGameWon(true);
       return;
     }
-    const wave = GAME_WAVES[idx];
-    const preset = SCENARIO_PRESETS.find((p) => p.id === wave.scenarioId)!;
+    const card = STAMP_DECK[idx];
+    const preset = SCENARIO_PRESETS.find((p) => p.id === card.scenarioId)!;
     setWaveIdx(idx);
-    setActiveScenario(wave.scenarioId);
+    setActiveScenario(card.scenarioId);
     setParams({ ...preset.params });
-    setTimeLeft(30);
+    setTimeLeft(card.timeBudget);
     setLockProgress(0);
+    setShowFoldHint(false);
+  };
+
+  const restartGame = () => {
+    setGameWon(false);
+    setScore(0);
+    setStreak(1);
+    setIntegrity(3);
+    setSealsEarned([]);
+    setWaveBanner(null);
+    loadWave(0);
   };
 
   const handleToggleGame = () => {
@@ -103,29 +154,27 @@ export function App() {
     } else {
       setGameActive(true);
       setShowHowToPlay(true);
-      setGameWon(false);
-      setScore(0);
-      setStreak(1);
       setIsPlaying(true);
       setCenterBayTab('pcb');
-      loadWave(0);
+      restartGame();
     }
   };
 
-  // Game countdown & timing-lock progression (paused while reading How-To-Play or after winning)
+  // Countdown + Stamp-Seal Lock progression
   useEffect(() => {
     if (!gameActive || showHowToPlay || gameWon) return;
-    const currentWave = GAME_WAVES[waveIdx];
-    const passedNow = currentWave.check(params, analysis.timingMet, analysis.mtbfSafe);
+    const currentCard = STAMP_DECK[waveIdx];
+    const passedNow = currentCard.check(params, analysis.timingMet, analysis.mtbfSafe);
 
     const timer = setInterval(() => {
       setTimeLeft((t) => {
         if (t <= 0.1) {
           setStreak(1);
-          setWaveBanner('TIME UP — RETRYING WAVE!');
+          setIntegrity((hp) => Math.max(0, hp - 1));
+          setWaveBanner('FUSE BURNED — RETRYING CARD');
           setTimeout(() => setWaveBanner(null), 1800);
           loadWave(waveIdx);
-          return 30;
+          return currentCard.timeBudget;
         }
         return Number((t - 0.1).toFixed(1));
       });
@@ -134,10 +183,13 @@ export function App() {
         if (passedNow) {
           const next = lp + 10;
           if (next >= 100) {
-            const pts = 250 * streak;
+            const seals = timeLeft >= 18 ? 3 : timeLeft >= 9 ? 2 : 1;
+            const bonus = seals * 100;
+            const pts = (250 + bonus) * streak;
             setScore((s) => s + pts);
+            setSealsEarned((arr) => [...arr, seals]);
             setStreak((st) => st + 1);
-            setWaveBanner(`WAVE CLEARED! +${pts} PTS`);
+            setWaveBanner(`STAMPED ${seals}/3 SEALS • +${pts} PTS`);
             setTimeout(() => setWaveBanner(null), 1800);
             loadWave(waveIdx + 1);
             return 0;
@@ -149,7 +201,7 @@ export function App() {
     }, 100);
 
     return () => clearInterval(timer);
-  }, [gameActive, showHowToPlay, gameWon, waveIdx, params, analysis.timingMet, analysis.mtbfSafe, streak]);
+  }, [gameActive, showHowToPlay, gameWon, waveIdx, params, analysis.timingMet, analysis.mtbfSafe, streak, timeLeft]);
 
   const handleSelectScenario = (id: ScenarioId) => {
     const preset = SCENARIO_PRESETS.find((p) => p.id === id);
@@ -163,7 +215,14 @@ export function App() {
     setParams((prev) => ({ ...prev, ...patch }));
   }, []);
 
-  const currentWave = GAME_WAVES[waveIdx];
+  const currentCard = STAMP_DECK[waveIdx];
+  const totalSeals = sealsEarned.reduce((a, b) => a + b, 0);
+  const rankTitle =
+    totalSeals >= 11
+      ? 'Master Clockmaker'
+      : totalSeals >= 8
+        ? 'Lead Timing Architect'
+        : 'Apprentice Folder';
 
   const handleEnterStudio = (options?: {
     mode?: StudioMode;
@@ -176,10 +235,9 @@ export function App() {
 
     if (options?.startGame) {
       setGameActive(true);
-      setScore(0);
-      setStreak(1);
+      setShowHowToPlay(true);
       setIsPlaying(true);
-      loadWave(0);
+      restartGame();
     } else {
       setGameActive(false);
     }
@@ -191,7 +249,7 @@ export function App() {
   }
 
   return (
-    <div className="silicon-wafer-bg relative min-h-screen w-full overflow-x-hidden text-[#2d1f47]">
+    <div className="silicon-wafer-bg relative min-h-screen w-full overflow-x-hidden text-[#231f1a]">
       <AnimatedBackdrop />
       <div className="relative z-10 w-full px-3 sm:px-5 py-3.5">
         <HeaderBar
@@ -208,115 +266,170 @@ export function App() {
           onGoHome={() => setPageView('landing')}
         />
 
-        {/* Timing Blitz Arcade HUD Banner */}
+        {/* Unique Game: Clockmaker's Origami — Signal Stamp Blitz */}
         {gameActive && (
-          <div className="oled-well rounded-2xl px-4 sm:px-5 py-3.5 mb-4 space-y-2.5 border border-purple-400/50">
+          <div className="obsidian-glass rounded-xl px-4 sm:px-5 py-4 mb-4 space-y-3 border-2 border-[#c84b31]/40">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <span className="rounded-full bg-gradient-to-r from-purple-500 to-pink-500 px-3 py-0.5 font-mono text-[10.5px] font-bold text-white uppercase shrink-0">
-                  {gameWon ? 'All 4 Waves Cleared' : `${currentWave.title} (${waveIdx + 1}/4)`}
+                <span className="inline-flex items-center gap-1.5 rounded-sm bg-[#c84b31] px-2.5 py-1 font-mono text-[10px] font-bold text-white uppercase shrink-0">
+                  <Stamp className="h-3.5 w-3.5" />
+                  {gameWon ? 'Signoff Complete' : `${currentCard.stampNo} / 04`}
                 </span>
-                <span className="font-mono text-xs text-slate-100 truncate">
-                  {waveBanner ? (
-                    <strong className="text-emerald-300">{waveBanner}</strong>
-                  ) : gameWon ? (
-                    <strong className="text-amber-300">
-                      Final Score: {score} pts — Timing Signoff Champion
-                    </strong>
-                  ) : (
-                    currentWave.brief
+                <div className="min-w-0">
+                  <div className="text-xs sm:text-sm font-extrabold text-[#231f1a] truncate">
+                    {waveBanner ? (
+                      <span className="text-[#2e6f56]">{waveBanner}</span>
+                    ) : gameWon ? (
+                      <span>Certificate Ready — Rank: {rankTitle}</span>
+                    ) : (
+                      currentCard.title
+                    )}
+                  </div>
+                  {!gameWon && (
+                    <div className="font-mono text-[10px] text-[#5a5247] truncate">
+                      {currentCard.brief}
+                    </div>
                   )}
-                </span>
+                </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs tabular-nums shrink-0">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] tabular-nums shrink-0">
+                {/* Paper Integrity Hearts */}
+                <div className="flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-[#f2ece1] border border-[#d5cab8]" title="Paper Fuse Integrity">
+                  {[0, 1, 2].map((i) => (
+                    <Heart
+                      key={i}
+                      className={`h-3.5 w-3.5 ${
+                        i < integrity ? 'fill-[#c84b31] text-[#c84b31]' : 'text-[#c9beac]'
+                      }`}
+                    />
+                  ))}
+                </div>
+
                 <button
                   type="button"
-                  onClick={() => setShowHowToPlay((h) => !h)}
-                  className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] text-amber-200 hover:bg-white/20"
+                  onClick={() => setShowFoldHint((h) => !h)}
+                  className="hw-key inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[10px] font-bold text-[#2b5b84] uppercase"
                 >
                   <HelpCircle className="h-3 w-3" />
-                  <span>{showHowToPlay ? 'Hide Guide' : 'How to Play'}</span>
+                  <span>{showFoldHint ? 'Hide Hint' : 'Fold Hint'}</span>
                 </button>
+
                 <button
                   type="button"
-                  onClick={() => {
-                    setGameWon(false);
-                    setScore(0);
-                    setStreak(1);
-                    loadWave(0);
-                  }}
-                  className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] text-teal-200 hover:bg-white/20"
+                  onClick={restartGame}
+                  className="hw-key inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[10px] font-bold text-[#231f1a] uppercase"
                 >
                   <RotateCcw className="h-3 w-3" />
-                  <span>Restart</span>
+                  <span>Reset</span>
                 </button>
-                <div className="flex items-center gap-1 text-amber-300">
-                  <Trophy className="h-3.5 w-3.5" />
-                  <span>{score}</span>
+
+                <div className="oled-well rounded-md px-2.5 py-1 flex items-center gap-2.5 text-[10.5px]">
+                  <span className="flex items-center gap-1 text-[#fbbf24]">
+                    <Trophy className="h-3 w-3" />
+                    {score}
+                  </span>
+                  <span className="flex items-center gap-1 text-[#fca5a5]">
+                    <Flame className="h-3 w-3" />×{streak}
+                  </span>
+                  <span className="flex items-center gap-1 text-[#93c5fd]">
+                    <Timer className="h-3 w-3" />
+                    {timeLeft.toFixed(0)}s
+                  </span>
                 </div>
-                <div className="flex items-center gap-1 text-orange-300">
-                  <Flame className="h-3.5 w-3.5" />
-                  <span>×{streak}</span>
-                </div>
-                <div className="flex items-center gap-1 text-teal-300">
-                  <Timer className="h-3.5 w-3.5" />
-                  <span>{timeLeft.toFixed(0)}s</span>
-                </div>
-                <div className="w-24 h-2.5 rounded-full bg-white/10 overflow-hidden border border-white/15" title="Hold TIMING MET to fill Lock Bar">
-                  <div
-                    className="h-full bg-gradient-to-r from-emerald-400 to-teal-300 transition-all duration-100"
-                    style={{ width: `${lockProgress}%` }}
-                  />
-                </div>
+
                 <button
                   type="button"
                   onClick={handleToggleGame}
-                  className="text-slate-400 hover:text-white"
-                  title="Exit Timing Blitz"
+                  className="text-[#6b6257] hover:text-[#231f1a]"
+                  title="Exit Stamp Blitz"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
             </div>
 
-            {showHowToPlay && (
-              <div className="rounded-xl bg-white/5 border border-white/10 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-200">
-                <div className="space-y-1 font-mono text-[11px]">
-                  <div className="text-amber-300 font-bold uppercase">How to Play Timing Blitz</div>
-                  <div>1. Watch the <strong className="text-rose-300">VIOLATION</strong> badge on the top-right.</div>
-                  <div>
-                    2. Adjust the <strong>Left Signal Controls</strong> (<span className="text-emerald-300">Comb. Logic</span>,{' '}
-                    <span className="text-teal-300">Clock Period</span>, <span className="text-amber-300">Clock Skew</span>, or{' '}
-                    <span className="text-teal-300">2-FF CDC</span>) until status turns <strong className="text-emerald-300">TIMING MET</strong>.
+            {/* Stamp Deck Progress Track */}
+            <div className="grid grid-cols-4 gap-2">
+              {STAMP_DECK.map((card, i) => {
+                const earned = sealsEarned[i];
+                const isCurrent = !gameWon && i === waveIdx;
+                return (
+                  <div
+                    key={card.id}
+                    className={`rounded-md px-2.5 py-1.5 border font-mono text-[9.5px] flex items-center justify-between ${
+                      earned
+                        ? 'bg-[#e8f1ec] border-[#2e6f56]/60 text-[#235742]'
+                        : isCurrent
+                          ? 'bg-[#fffdf9] border-[#c84b31] text-[#231f1a]'
+                          : 'bg-[#f2ece1] border-[#d5cab8] text-[#6b6257]'
+                    }`}
+                  >
+                    <span className="truncate font-bold">{card.stampNo}</span>
+                    <span>
+                      {earned ? `${'★'.repeat(earned)}${'☆'.repeat(3 - earned)}` : isCurrent ? `${lockProgress}%` : '---'}
+                    </span>
                   </div>
-                  <div>3. Hold <strong className="text-emerald-300">TIMING MET</strong> for 1 second to fill the Lock Bar to 100%.</div>
+                );
+              })}
+            </div>
+
+            {showHowToPlay && (
+              <div className="paper-stamp rounded-lg p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#231f1a]">
+                <div className="space-y-1 font-mono text-[11px]">
+                  <div className="text-[#c84b31] font-bold uppercase">
+                    How to Play Signal Stamp Blitz
+                  </div>
+                  <div>1. Each inspection card injects a real STA or CDC failure.</div>
+                  <div>
+                    2. Tune the <strong>Signal Controls</strong> on the left until the top-right
+                    badge flips to <strong className="text-[#2e6f56]">TIMING MET</strong>.
+                  </div>
+                  <div>
+                    3. Hold clean timing for 1 second to stamp the card and earn up to{' '}
+                    <strong className="text-[#b7791f]">3 Wax Seals (★★★)</strong>.
+                  </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowHowToPlay(false)}
-                  className="rounded-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 px-5 py-2 font-mono text-xs font-bold text-white uppercase shadow"
+                  className="hw-key-active rounded-md px-5 py-2 font-mono text-xs font-bold uppercase"
                 >
-                  Start Wave
+                  Deal First Card
                 </button>
               </div>
             )}
 
-            {!showHowToPlay && !gameWon && (
-              <div className="font-mono text-[10.5px] text-teal-200 flex items-center justify-between border-t border-white/10 pt-2">
-                <span>
-                  Hint:{' '}
-                  {currentWave.check(params, analysis.timingMet, analysis.mtbfSafe)
-                    ? 'Locking signal — hold steady.'
-                    : !analysis.setupMet
-                      ? 'Setup Violation — slide Comb. Logic LEFT or Clock Period RIGHT.'
-                      : !analysis.holdMet
-                        ? 'Hold Violation — slide Comb. Logic RIGHT or reduce Clock Skew.'
-                        : params.isAsyncDomain && params.topology === 'single_ff'
-                          ? 'Async CDC Hazard — switch Capture Stage to 2-FF CDC.'
-                          : 'Keep Clock Period ≤ 5.0 ns and close Setup Slack ≥ 0.'}
-                </span>
-                <span className="text-slate-300 shrink-0 ml-2">LOCK: {lockProgress}%</span>
+            {!showHowToPlay && showFoldHint && !gameWon && (
+              <div className="paper-stamp rounded-md px-3 py-2 font-mono text-[10.5px] text-[#2b5b84]">
+                <strong>Fold Hint:</strong> {currentCard.foldHint}
+              </div>
+            )}
+
+            {/* Printable Papercraft Signoff Certificate */}
+            {gameWon && (
+              <div className="paper-stamp rounded-xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="space-y-1 text-center sm:text-left">
+                  <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-[#c84b31] uppercase">
+                    <Award className="h-4 w-4" />
+                    Official ChronoGate Signoff Certificate
+                  </div>
+                  <div className="text-lg font-extrabold text-[#231f1a]">
+                    Rank: {rankTitle}
+                  </div>
+                  <div className="font-mono text-xs text-[#5a5247]">
+                    Final Score: <strong>{score} pts</strong> • Wax Seals:{' '}
+                    <strong>{totalSeals} / 12</strong> • Integrity Remaining:{' '}
+                    <strong>{integrity}/3</strong>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={restartGame}
+                  className="hw-key-active rounded-md px-5 py-2.5 font-mono text-xs font-bold uppercase"
+                >
+                  Play Again
+                </button>
               </div>
             )}
           </div>
@@ -332,21 +445,21 @@ export function App() {
           />
 
           <section className="flex flex-col gap-4 min-w-0 h-full">
-            <div className="obsidian-glass rounded-2xl p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-purple-200/70">
+            <div className="obsidian-glass rounded-xl p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-[#d5cab8]">
                 <div className="flex items-center gap-2">
-                  <Cpu className="h-4 w-4 text-purple-500" />
-                  <h2 className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#2d1f47] uppercase">
-                    Hardware Stage &amp; Optical Probe
+                  <Cpu className="h-4 w-4 text-[#2b5b84]" />
+                  <h2 className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#231f1a] uppercase">
+                    Hardware Stage &amp; Circuit Scanner
                   </h2>
                 </div>
 
-                <div className="obsidian-subpanel inline-flex rounded-full p-0.5 gap-0.5">
+                <div className="obsidian-subpanel inline-flex rounded-md p-0.5 gap-0.5">
                   <button
                     type="button"
                     onClick={() => setCenterBayTab('pcb')}
-                    className={`flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase transition-all ${
-                      centerBayTab === 'pcb' ? 'hw-key-active' : 'text-[#5c497a] hover:text-[#2d1f47]'
+                    className={`flex items-center gap-1.5 rounded-sm px-3 py-1 font-mono text-[10px] font-bold uppercase transition-all ${
+                      centerBayTab === 'pcb' ? 'hw-key-active' : 'text-[#5a5247] hover:text-[#231f1a]'
                     }`}
                   >
                     <Layers className="h-3 w-3" />
@@ -355,12 +468,12 @@ export function App() {
                   <button
                     type="button"
                     onClick={() => setCenterBayTab('probe')}
-                    className={`flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase transition-all ${
-                      centerBayTab === 'probe' ? 'hw-key-active' : 'text-[#5c497a] hover:text-[#2d1f47]'
+                    className={`flex items-center gap-1.5 rounded-sm px-3 py-1 font-mono text-[10px] font-bold uppercase transition-all ${
+                      centerBayTab === 'probe' ? 'hw-key-active' : 'text-[#5a5247] hover:text-[#231f1a]'
                     }`}
                   >
                     <Camera className="h-3 w-3" />
-                    <span>Camera / Upload</span>
+                    <span>Camera / Scan</span>
                   </button>
                 </div>
               </div>
@@ -396,13 +509,13 @@ export function App() {
         </main>
 
         {/* Compact Studio Footer */}
-        <footer className="obsidian-glass rounded-2xl px-5 py-3 mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] text-[#5c497a]">
-          <span>ChronoGate — Interactive STA &amp; CDC Studio by Saanyu Varma</span>
+        <footer className="obsidian-glass rounded-xl px-5 py-3 mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] text-[#5a5247]">
+          <span>ChronoGate — Papercraft STA &amp; CDC Studio by Saanyu Varma</span>
           <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={() => setPageView('landing')}
-              className="hover:text-purple-600 transition-colors uppercase font-semibold"
+              className="hover:text-[#2b5b84] transition-colors uppercase font-semibold"
             >
               Main Page
             </button>
@@ -410,7 +523,7 @@ export function App() {
               href="https://github.com/saanyuvarma-sys/chronogate"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-pink-600 transition-colors uppercase font-semibold"
+              className="hover:text-[#c84b31] transition-colors uppercase font-semibold"
             >
               GitHub
             </a>

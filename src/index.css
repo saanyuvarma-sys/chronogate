@@ -5,9 +5,13 @@
 @layer base {
   html,
   body {
-    background: linear-gradient(180deg, #fdeaf5 0%, #f3d8f7 36%, #d9b8fc 72%, #b99cfc 100%);
+    background-color: #f4efe6;
+    background-image:
+      linear-gradient(to right, rgba(120, 108, 92, 0.065) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(120, 108, 92, 0.065) 1px, transparent 1px);
+    background-size: 28px 28px;
     background-attachment: fixed;
-    color: #2d1f47;
+    color: #231f1a;
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   }
 
@@ -16,71 +20,86 @@
   }
 }
 
-/* Uploaded Blush-Pink -> Orchid -> Pastel Lavender -> Periwinkle Canvas */
+/* Warm Architectural Cotton-Paper Canvas */
 .silicon-wafer-bg {
-  background: linear-gradient(180deg, #fdeaf5 0%, #f3d8f7 36%, #d9b8fc 72%, #b99cfc 100%);
+  background-color: #f4efe6;
+  background-image:
+    radial-gradient(rgba(120, 108, 92, 0.14) 0.9px, transparent 0.9px),
+    linear-gradient(to right, rgba(120, 108, 92, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 108, 92, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px, 28px 28px;
   background-attachment: fixed;
 }
 
-/* Frosted Pearl-Lavender Glass Card */
+/* Layered Cut-Cardstock Panel (Papercraft Depth) */
 .obsidian-glass {
-  background: rgba(255, 250, 255, 0.72);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: #fbf8f2;
+  border: 1px solid #d5cab8;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.98),
-    0 14px 36px -14px rgba(109, 64, 178, 0.2);
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 4px 0 -1px #ebe3d5,
+    0 5px 0 -1px #d5cab8,
+    0 12px 24px -14px rgba(58, 46, 34, 0.22);
 }
 
-/* Soft Orchid-Lavender Subpanel */
+/* Recessed Craft Paper Subpanel */
 .obsidian-subpanel {
-  background: rgba(248, 238, 255, 0.72);
-  border: 1px solid rgba(216, 180, 254, 0.65);
+  background: #f2ece1;
+  border: 1px solid #d8cebd;
   box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.85),
-    0 4px 12px -6px rgba(124, 58, 237, 0.14);
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 1px 2px rgba(58, 46, 34, 0.06);
 }
 
-/* Deep Plum-Violet OLED Screen for Crisp Scope & Telemetry Contrast */
+/* Deep Drafting Charcoal-Slate Well (High-Contrast Scope & Readout Screen) */
 .oled-well {
-  background: #1b132b;
-  border: 1px solid #443163;
+  background: #1f2428;
+  border: 1px solid #3c434a;
   box-shadow:
-    inset 0 2px 10px rgba(10, 4, 22, 0.75),
-    0 2px 8px rgba(139, 92, 246, 0.18);
+    inset 0 2px 8px rgba(10, 12, 14, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
-/* Glossy Pastel Lavender-Pink Keycap */
+/* Tactile Letterpress Keycap Button */
 .hw-key {
-  background: linear-gradient(180deg, #ffffff 0%, #f7ebff 100%);
-  border: 1px solid #dfc5fb;
+  background: linear-gradient(180deg, #fffdf9 0%, #f1eadf 100%);
+  border: 1px solid #c9beac;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.96),
-    0 2px 6px rgba(139, 92, 246, 0.14);
-  transition: all 0.14s ease;
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 0 #d5cab8,
+    0 3px 6px rgba(58, 46, 34, 0.1);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
 }
 
 .hw-key:hover {
-  background: linear-gradient(180deg, #ffffff 0%, #f1dcff 100%);
-  border-color: #c084fc;
+  background: linear-gradient(180deg, #ffffff 0%, #eae1d2 100%);
+  border-color: #2b5b84;
   transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 3px 0 #c9beac,
+    0 5px 10px rgba(43, 91, 132, 0.14);
 }
 
 .hw-key:active {
-  transform: translateY(0px);
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 2px rgba(58, 46, 34, 0.12),
+    0 1px 0 #c9beac;
 }
 
+/* Active Blueprint-Cobalt Stamped Button */
 .hw-key-active {
-  background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
-  border: 1px solid #9333ea;
+  background: linear-gradient(180deg, #356c9c 0%, #244d70 100%);
+  border: 1px solid #1c3d59;
   color: #ffffff !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    0 6px 14px -4px rgba(168, 85, 247, 0.45);
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 0 #18344c,
+    0 4px 10px -2px rgba(36, 77, 112, 0.38);
 }
 
-/* Tactile Lavender-Orchid Slider */
+/* Tactile Drafting Fader Slider */
 input[type='range'].chrono-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -89,10 +108,10 @@ input[type='range'].chrono-slider {
   border-radius: 9999px;
   background: linear-gradient(
     90deg,
-    var(--slider-accent, #a855f7) 0%,
-    var(--slider-accent, #a855f7) var(--slider-pct, 50%),
-    #e9d5ff var(--slider-pct, 50%),
-    #e9d5ff 100%
+    var(--slider-accent, #2b5b84) 0%,
+    var(--slider-accent, #2b5b84) var(--slider-pct, 50%),
+    #ddd4c5 var(--slider-pct, 50%),
+    #ddd4c5 100%
   );
   outline: none;
   cursor: pointer;
@@ -103,39 +122,45 @@ input[type='range'].chrono-slider::-webkit-slider-thumb {
   appearance: none;
   width: 16px;
   height: 16px;
-  border-radius: 9999px;
-  background: #ffffff;
-  border: 3px solid var(--slider-accent, #a855f7);
-  box-shadow: 0 2px 8px rgba(147, 51, 234, 0.35);
-  transition: transform 0.14s ease;
+  border-radius: 4px;
+  background: #fffdf9;
+  border: 2.5px solid var(--slider-accent, #2b5b84);
+  box-shadow: 0 2px 0 #c9beac, 0 3px 6px rgba(35, 31, 26, 0.18);
+  transition: transform 0.12s ease;
 }
 
 input[type='range'].chrono-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.16);
+  transform: scale(1.12);
 }
 
 input[type='range'].chrono-slider::-moz-range-thumb {
   width: 16px;
   height: 16px;
-  border-radius: 9999px;
-  background: #ffffff;
-  border: 3px solid var(--slider-accent, #a855f7);
-  box-shadow: 0 2px 8px rgba(147, 51, 234, 0.35);
+  border-radius: 4px;
+  background: #fffdf9;
+  border: 2.5px solid var(--slider-accent, #2b5b84);
+  box-shadow: 0 2px 0 #c9beac, 0 3px 6px rgba(35, 31, 26, 0.18);
+}
+
+/* Papercraft Wax-Seal / Perforation Utility */
+.paper-stamp {
+  border: 1.5px dashed #b9ac97;
+  background: #f8f3ea;
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #f3d8f7;
+  background: #ebe3d5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #c4b5fd;
+  background: #c2b6a2;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #a78bfa;
+  background: #9f927e;
 }
 
 @keyframes pulse-wire {
@@ -153,4 +178,17 @@ input[type='range'].chrono-slider::-moz-range-thumb {
 
 .animate-wire-flow-fast {
   animation: pulse-wire 0.65s linear infinite;
+}
+
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 2.2s ease-in-out infinite alternate;
 }

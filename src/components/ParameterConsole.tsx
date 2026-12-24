@@ -33,25 +33,25 @@ const CollapsibleSection: React.FC<SectionProps> = ({
 }) => {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="obsidian-subpanel rounded-xl overflow-hidden transition-all">
+    <div className="obsidian-subpanel rounded-lg overflow-hidden transition-all">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between px-3.5 py-2.5 text-left hover:bg-white/40 transition-colors border-b border-purple-200/60"
+        className="flex w-full items-center justify-between px-3.5 py-2.5 text-left hover:bg-[#fbf8f2]/70 transition-colors border-b border-[#d5cab8]"
       >
         <div className="flex items-center gap-2">
           {icon}
-          <span className="font-mono text-[10.5px] font-bold tracking-[0.1em] text-[#2d1f47] uppercase">
+          <span className="font-mono text-[10.5px] font-bold tracking-[0.1em] text-[#231f1a] uppercase">
             {title}
           </span>
           {badge && (
-            <span className="rounded-full border border-violet-300 bg-violet-100 px-1.5 py-0.5 font-mono text-[9px] font-bold text-violet-700">
+            <span className="rounded-sm border border-[#2b5b84]/40 bg-[#e9f0f6] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#2b5b84]">
               {badge}
             </span>
           )}
         </div>
         <ChevronDown
-          className={`h-3.5 w-3.5 text-[#725b96] transition-transform duration-150 ${
+          className={`h-3.5 w-3.5 text-[#6b6257] transition-transform duration-150 ${
             open ? 'rotate-180' : ''
           }`}
         />
@@ -84,7 +84,7 @@ const SliderRow: React.FC<SliderRowProps> = ({
   max,
   step,
   unit,
-  accent = '#a855f7',
+  accent = '#2b5b84',
   extraBadge,
   hint,
   centerZero,
@@ -104,26 +104,26 @@ const SliderRow: React.FC<SliderRowProps> = ({
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0">
-          <span className="text-[11.5px] font-bold text-[#2d1f47] truncate">{label}</span>
-          <span className="font-mono text-[10px] text-[#725b96]">{symbol}</span>
+          <span className="text-[11.5px] font-bold text-[#231f1a] truncate">{label}</span>
+          <span className="font-mono text-[10px] text-[#6b6257]">{symbol}</span>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
           {extraBadge && (
-            <span className="oled-well rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold text-teal-300 tabular-nums">
+            <span className="oled-well rounded-sm px-2 py-0.5 font-mono text-[10px] font-semibold text-[#93c5fd] tabular-nums">
               {extraBadge}
             </span>
           )}
-          <span className="oled-well rounded-full px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-fuchsia-200 tabular-nums min-w-[66px] text-right">
+          <span className="oled-well rounded-sm px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-[#fbbf24] tabular-nums min-w-[66px] text-right">
             {sign}
             {formatted} {unit}
           </span>
         </div>
       </div>
 
-      {/* Smooth Lavender Fader Track */}
+      {/* Tactile Drafting Fader Track */}
       <div className="relative pt-1 pb-1.5">
         {centerZero && (
-          <div className="pointer-events-none absolute left-1/2 top-0.5 h-3 w-0.5 -translate-x-1/2 rounded-full bg-purple-500/80 z-10" />
+          <div className="pointer-events-none absolute left-1/2 top-0.5 h-3 w-0.5 -translate-x-1/2 rounded-full bg-[#c84b31]/80 z-10" />
         )}
         <input
           type="range"
@@ -145,14 +145,14 @@ const SliderRow: React.FC<SliderRowProps> = ({
             <span
               key={tick}
               className={`w-px rounded-full ${
-                tick % 4 === 0 ? 'h-1.5 bg-purple-400/70' : 'h-1 bg-purple-300/50'
+                tick % 4 === 0 ? 'h-1.5 bg-[#9f927e]' : 'h-1 bg-[#c9beac]'
               }`}
             />
           ))}
         </div>
       </div>
 
-      {hint && <p className="text-[10.5px] leading-snug text-[#5c497a]">{hint}</p>}
+      {hint && <p className="text-[10.5px] leading-snug text-[#5a5247]">{hint}</p>}
     </div>
   );
 };
@@ -170,32 +170,32 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
   ];
 
   return (
-    <aside className="obsidian-glass rounded-2xl p-4 flex flex-col gap-3 h-full">
-      <div className="flex items-center justify-between pb-2.5 border-b border-purple-200/70">
+    <aside className="obsidian-glass rounded-xl p-4 flex flex-col gap-3 h-full">
+      <div className="flex items-center justify-between pb-2.5 border-b border-[#d5cab8]">
         <div className="flex items-center gap-2">
-          <Sliders className="h-4 w-4 text-purple-500" />
-          <h2 className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#2d1f47] uppercase">
+          <Sliders className="h-4 w-4 text-[#2b5b84]" />
+          <h2 className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#231f1a] uppercase">
             Signal Controls
           </h2>
         </div>
-        <span className="oled-well rounded-full px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-teal-300 tabular-nums">
+        <span className="oled-well rounded-sm px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-[#86efac] tabular-nums">
           {analysis.freqMhz.toFixed(1)} MHz
         </span>
       </div>
 
       {/* Capture Stage Selector */}
-      <div className="obsidian-subpanel rounded-xl p-3 space-y-2">
+      <div className="obsidian-subpanel rounded-lg p-3 space-y-2">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] font-bold text-[#2d1f47] uppercase tracking-[0.1em] flex items-center gap-1.5">
-            <Layers className="h-3.5 w-3.5 text-pink-500" />
+          <span className="font-mono text-[10px] font-bold text-[#231f1a] uppercase tracking-[0.1em] flex items-center gap-1.5">
+            <Layers className="h-3.5 w-3.5 text-[#c84b31]" />
             Capture Stage
           </span>
-          <label className="inline-flex items-center gap-1.5 cursor-pointer font-mono text-[10px] font-bold text-[#5c497a] hover:text-[#2d1f47] uppercase">
+          <label className="inline-flex items-center gap-1.5 cursor-pointer font-mono text-[10px] font-bold text-[#5a5247] hover:text-[#231f1a] uppercase">
             <input
               type="checkbox"
               checked={params.isAsyncDomain}
               onChange={(e) => onChange({ isAsyncDomain: e.target.checked })}
-              className="h-3.5 w-3.5 rounded accent-purple-500"
+              className="h-3.5 w-3.5 rounded accent-[#2b5b84]"
             />
             <span>Async</span>
           </label>
@@ -209,8 +209,8 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
                 key={t.id}
                 type="button"
                 onClick={() => onChange({ topology: t.id })}
-                className={`flex items-center justify-center rounded-full py-1.5 px-1 font-mono text-[10.5px] font-bold transition-all ${
-                  active ? 'hw-key-active' : 'hw-key text-[#2d1f47]'
+                className={`flex items-center justify-center rounded-md py-1.5 px-1 font-mono text-[10.5px] font-bold transition-all ${
+                  active ? 'hw-key-active' : 'hw-key text-[#231f1a]'
                 }`}
               >
                 {t.label}
@@ -223,7 +223,7 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
       {/* Clock & Skew */}
       <CollapsibleSection
         title="Clock & Skew"
-        icon={<Clock className="h-3.5 w-3.5 text-purple-500" />}
+        icon={<Clock className="h-3.5 w-3.5 text-[#2b5b84]" />}
         defaultOpen={true}
       >
         <SliderRow
@@ -234,7 +234,7 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
           max={20.0}
           step={0.1}
           unit="ns"
-          accent="#a855f7"
+          accent="#2b5b84"
           extraBadge={`${analysis.freqMhz.toFixed(0)} MHz`}
           hint={
             mode === 'student'
@@ -252,7 +252,7 @@ export const ParameterConsole: React.FC<ParameterConsoleProps> = ({
           step={0.05}
           unit="ns"
           centerZero
-          accent="#ec4899"
+          accent="#c84b31"
           hint={
             mode === 'student'
               ? 'Positive skew delays capture clock (helps Setup, hurts Hold).'

@@ -214,7 +214,7 @@ export const RtlSchematic: React.FC<RtlSchematicProps> = ({
   return (
     <div className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono text-[10.5px] font-bold tracking-wider text-[#5c497a] uppercase">
+        <span className="font-mono text-[10.5px] font-bold tracking-wider text-[#5a5247] uppercase">
           {hoverDetail}
         </span>
         <div

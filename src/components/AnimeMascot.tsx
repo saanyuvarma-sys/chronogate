@@ -24,21 +24,24 @@ export const AnimeMascot: React.FC<AnimeMascotProps> = ({
         <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-md">
           <defs>
             <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#c4b5fd" />
-              <stop offset="100%" stopColor="#a78bfa" />
+              <stop offset="0%" stopColor="#356c9c" />
+              <stop offset="100%" stopColor="#244d70" />
             </linearGradient>
             <linearGradient id="peachHoodie" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#f472b6" />
-              <stop offset="100%" stopColor="#a855f7" />
+              <stop offset="0%" stopColor="#d96b52" />
+              <stop offset="100%" stopColor="#b9442c" />
             </linearGradient>
           </defs>
 
-          {/* Soft Aura */}
+          {/* Soft Paper Seal Circle */}
           <circle
             cx="50"
             cy="52"
             r="44"
-            fill={isAlert ? 'rgba(251, 113, 133, 0.2)' : 'rgba(192, 132, 252, 0.26)'}
+            fill={isAlert ? 'rgba(200, 75, 49, 0.14)' : 'rgba(43, 91, 132, 0.12)'}
+            stroke="#d5cab8"
+            strokeWidth="1.5"
+            strokeDasharray="4 3"
           />
 
           {/* Cute Hoodie Shoulders */}
@@ -97,15 +100,15 @@ export const AnimeMascot: React.FC<AnimeMascotProps> = ({
             fill="url(#hairGrad)"
           />
 
-          {/* Cute Silicon-Chip Hairpin */}
+          {/* Cute Brass Chip Hairpin */}
           <rect
             x="62"
             y="29"
             width="10"
             height="7"
             rx="2"
-            fill="#ec4899"
-            stroke="#fff"
+            fill="#b7791f"
+            stroke="#fbf8f2"
             strokeWidth="1.2"
           />
 
@@ -113,17 +116,17 @@ export const AnimeMascot: React.FC<AnimeMascotProps> = ({
           <path
             d="M 22 48 C 22 22 78 22 78 48"
             fill="none"
-            stroke="#ffffff"
+            stroke="#fbf8f2"
             strokeWidth="3.5"
             strokeLinecap="round"
           />
-          <rect x="17" y="42" width="8" height="15" rx="4" fill="#c084fc" stroke="#fff" strokeWidth="1.5" />
-          <rect x="75" y="42" width="8" height="15" rx="4" fill="#c084fc" stroke="#fff" strokeWidth="1.5" />
+          <rect x="17" y="42" width="8" height="15" rx="4" fill="#2e6f56" stroke="#fbf8f2" strokeWidth="1.5" />
+          <rect x="75" y="42" width="8" height="15" rx="4" fill="#2e6f56" stroke="#fbf8f2" strokeWidth="1.5" />
         </svg>
       </div>
 
       {caption && (
-        <div className="rounded-2xl rounded-tl-sm bg-white/90 border border-purple-200/80 px-3.5 py-2 shadow-sm text-xs font-medium text-[#3b265e] max-w-[240px] leading-snug">
+        <div className="rounded-lg bg-[#fbf8f2] border border-[#d5cab8] px-3.5 py-2 shadow-sm text-xs font-medium text-[#3b342b] max-w-[240px] leading-snug">
           {caption}
         </div>
       )}

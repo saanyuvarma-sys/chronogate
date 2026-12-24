@@ -206,11 +206,11 @@ export const SvgOscilloscope: React.FC<SvgOscilloscopeProps> = ({
   const subDivCount = 40;
 
   return (
-    <div className="obsidian-glass rounded-2xl p-4 relative flex-1 flex flex-col">
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-purple-200/70">
+    <div className="obsidian-glass rounded-xl p-4 relative flex-1 flex flex-col">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-[#d5cab8]">
         <div className="flex items-center gap-2">
-          <Activity className="h-4 w-4 text-purple-500" />
-          <h2 className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#2d1f47] uppercase">
+          <Activity className="h-4 w-4 text-[#2b5b84]" />
+          <h2 className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#231f1a] uppercase">
             4-Ch Mixed-Signal Oscilloscope
           </h2>
         </div>
@@ -219,8 +219,8 @@ export const SvgOscilloscope: React.FC<SvgOscilloscopeProps> = ({
           <button
             type="button"
             onClick={() => setShowSlackCursors((s) => !s)}
-            className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-bold transition-all ${
-              showSlackCursors ? 'hw-key-active' : 'hw-key text-[#2d1f47]'
+            className={`inline-flex items-center gap-1 rounded-md px-3 py-1 font-bold transition-all ${
+              showSlackCursors ? 'hw-key-active' : 'hw-key text-[#231f1a]'
             }`}
           >
             <Ruler className="h-3 w-3" />
@@ -229,21 +229,21 @@ export const SvgOscilloscope: React.FC<SvgOscilloscopeProps> = ({
           <button
             type="button"
             onClick={() => setZoom2x((z) => !z)}
-            className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-bold transition-all ${
-              zoom2x ? 'hw-key-active' : 'hw-key text-[#2d1f47]'
+            className={`inline-flex items-center gap-1 rounded-md px-3 py-1 font-bold transition-all ${
+              zoom2x ? 'hw-key-active' : 'hw-key text-[#231f1a]'
             }`}
           >
             <ZoomIn className="h-3 w-3" />
             <span>{zoom2x ? '2× Zoom' : '1× Full'}</span>
           </button>
-          <span className="text-[#5c497a] hidden sm:inline">
-            TB: <strong className="text-[#2d1f47]">{tickStep}.0 ns/div</strong>
+          <span className="text-[#5a5247] hidden sm:inline">
+            TB: <strong className="text-[#231f1a]">{tickStep}.0 ns/div</strong>
           </span>
         </div>
       </div>
 
-      {/* Deep Plum-Velvet Scope Display Screen */}
-      <div className="rounded-xl border border-[#3c2b52] bg-[#161020] p-2.5 relative overflow-hidden flex-1 flex flex-col justify-between shadow-[inset_0_2px_12px_rgba(8,4,16,0.8)]">
+      {/* Deep Drafting Charcoal Scope Display Screen */}
+      <div className="rounded-lg border border-[#3c434a] bg-[#161a1d] p-2.5 relative overflow-hidden flex-1 flex flex-col justify-between shadow-[inset_0_2px_12px_rgba(8,10,12,0.8)]">
         <svg
           ref={svgRef}
           viewBox={`0 0 ${width} ${height}`}
